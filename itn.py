@@ -1,0 +1,562 @@
+#!/usr/bin/env python3
+"""Indicateur thermique national (30 stations) : mesures en direct de Météo-France et projection du mois.
+
+Moyenne du jour = (Tn + Tx) / 2 dans chaque station, puis moyenne simple des 30 stations.
+Usage : python itn.py [--tout]   (--tout refait aussi les fichiers quotidiens, les scores, l'archive et l'image)
+"""
+import calendar
+import csv
+import datetime as dt
+import io
+import json
+import math
+import os
+import sys
+import time
+from zoneinfo import ZoneInfo
+
+import requests
+
+from commun import (ENSEMBLES, HEURE, HORIZON, JOUR, MINI, MODELES, NOMS, STATIONS, TOUS, UTC, anciennes_previsions, ecrire_csv,
+                    fenetres, lire_csv, melange, moyenne, national, national_prevu, par_station, quotidiens, recette)
+
+PARIS = ZoneInfo("Europe/Paris")
+DIRECT = "https://public-api.meteofrance.fr/public/DPPaquetObs/v2/paquet/horaire"
+PREV = "https://api.open-meteo.com/v1/forecast"
+ENSEMBLE = "https://ensemble-api.open-meteo.com/v1/ensemble"
+FAMILLES = {"deterministes": ("Déterministes européens", ["ecmwf_ifs", "ecmwf_aifs025_single"]),
+            "ensembles": ("Ensembles européens", list(ENSEMBLES))}
+PART_BIAIS, ECHEANCE_BIAIS = 0.5, 5   # on corrige la moitié du biais de chaque station, jusqu'à 5 jours
+TOLERANCE = 0.15                      # écart admis entre le direct et les fichiers contrôlés
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+SOCLE = json.load(open("donnees/socle.json", encoding="utf-8")) if os.path.exists("donnees/socle.json") else {}
+DECALAGES = SOCLE.get("decalages", {})
+
+
+# ---------- outils ----------
+def nb(x, n=1, signe=False):
+    if x is None:
+        return "–"
+    x = round(x + 0.0, n) + 0.0
+    return (f"{x:+.{n}f}" if signe else f"{x:.{n}f}").replace(".", ",").replace("-", "−")
+
+
+def date_fr(d, annee=False):
+    return f"{'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]}" + (f" {d.year}" if annee else "")
+
+
+def de(mois):
+    return ("d'" if mois[0] in "ao" else "de ") + mois
+
+
+def normale(d):
+    return SOCLE["jours"][f"{d.month:02d}-{d.day:02d}"]
+
+
+# ---------- sources ----------
+def celsius(t):
+    v = round(float(t) - 273.15, 1) if t else None
+    return v if v is not None and -45 <= v <= 50 else None
+
+
+def appel(departement):
+    erreur = None
+    for _ in range(4):
+        try:
+            r = requests.get(DIRECT, params={"id-departement": departement.lstrip("0"), "format": "csv"}, timeout=60,
+                             headers={"apikey": os.environ.get("METEOFRANCE_CLE", "").strip()})
+            if r.status_code in (401, 403):
+                raise ValueError("clé Météo-France absente, refusée ou expirée")
+            if r.ok:
+                return list(csv.DictReader(io.StringIO(r.text), delimiter=";"))
+            erreur = r.status_code
+        except requests.RequestException as e:
+            erreur = type(e).__name__
+        time.sleep(20)
+    print(f"Département {departement} : erreur {erreur}")
+    return []
+
+
+def mesures(maintenant):
+    """{station: {fin de l'heure: (t, mini, maxi)}} sur les 4 derniers jours."""
+    M = {n: {} for n in NOMS}
+    for s in STATIONS:
+        for l in appel(s["departement"]):
+            if l["geo_id_insee"].zfill(8) != (s["poste_suivant"] or s["poste"]):
+                continue
+            t, tn, tx = (celsius(l[c]) for c in ("t", "tn", "tx"))
+            # un extrême très éloigné de la température de la même heure est une erreur de mesure
+            if t is not None:
+                tn, tx = (None if v is not None and abs(v - t) > 15 else v for v in (tn, tx))
+            h = dt.datetime.strptime(l["validity_time"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+            if h <= maintenant:
+                M[s["station"]][h] = (t, tn, tx)
+        time.sleep(1.3)   # la clé est partagée avec le suivi des records : 50 demandes par minute au plus
+    if sum(bool(v) for v in M.values()) < MINI:
+        raise ValueError("trop peu de stations en direct")
+    return M
+
+
+def previsions():
+    """{modèle: {station: {heure: température}}}"""
+    F = {}
+    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES)):
+        try:
+            R = par_station(url, ["temperature_2m"], liste, past_days=3, forecast_days=HORIZON + 2)
+            for m in liste:
+                F[m] = {n: C.get(f"temperature_2m_{m}", {}) for n, C in R.items()}
+        except (requests.RequestException, KeyError, ValueError) as e:
+            if liste is MODELES:
+                raise
+            print("Ensembles indisponibles :", e)
+    return F
+
+
+# ---------- calculs ----------
+def extremes(M, d):
+    """{station: (tn, tx, heures de Tn, heures de Tx)} d'après les mesures en direct."""
+    N, X = fenetres(d)
+    res = {}
+    for n in NOMS:
+        a = [M[n][t][1] for t in N if t in M[n] and M[n][t][1] is not None]
+        b = [M[n][t][2] for t in X if t in M[n] and M[n][t][2] is not None]
+        res[n] = (min(a) if a else None, max(b) if b else None, len(a), len(b))
+    return res
+
+
+def bilan(E, mois):
+    """(moyenne, Tn, Tx, stations) du pays."""
+    ok = {n: e for n, e in E.items() if e and e[0] is not None and e[1] is not None}
+    tm = national({n: (e[0] + e[1]) / 2 for n, e in ok.items()}, mois, DECALAGES)
+    return (None if tm is None else round(tm, 2), *(round(moyenne([e[i] for e in ok.values()]), 1) if ok else None for i in (0, 1)), len(ok))
+
+
+def journalier(M, Q, anciens, aujourdhui):
+    """Valeur de chaque jour : fichiers contrôlés de Météo-France, sinon mesures en direct."""
+    D = {dt.date.fromisoformat(r["date"]): r for r in anciens}
+    direct = {}
+    for k in range(4, 0, -1):
+        d = aujourdhui - k * JOUR
+        b = bilan({n: e for n, e in extremes(M, d).items() if e[2] >= 23 and e[3] >= 23}, d.month)
+        if b[0] is not None:
+            direct[d] = b
+    officiel = {}
+    for d in sorted({d for S in Q.values() for d in S}):
+        b = bilan({n: Q[n].get(d) for n in NOMS}, d.month)
+        if d < aujourdhui and b[0] is not None:
+            officiel[d] = b
+    for d in sorted(set(direct) | set(officiel)):
+        r = D.get(d, {"date": d.isoformat(), "officiel": "", "direct": "", "ecart": "", "retenu": "", "tn": "", "tx": "", "stations": ""})
+        if d in direct:
+            r["direct"] = direct[d][0]
+        if d in officiel:
+            r["officiel"] = officiel[d][0]
+        b = officiel.get(d) or (direct[d] if d in direct and r["officiel"] == "" else None)
+        if b:
+            r["retenu"], r["tn"], r["tx"], r["stations"] = b
+        if "" not in (r["officiel"], r["direct"]):
+            r["ecart"] = round(float(r["direct"]) - float(r["officiel"]), 2)
+        D[d] = r
+    return dict(sorted(D.items()))
+
+
+def biais_stations(P, Q, fin):
+    """{modèle: {échéance: {station: biais}}} sur 30 jours."""
+    B = {}
+    for m in P:
+        for k in range(ECHEANCE_BIAIS + 1):
+            for n in NOMS:
+                e = []
+                for d, v in P[m][k].items():
+                    o = Q[n].get(d)
+                    if d > fin - 30 * JOUR and n in v and o and None not in o:
+                        e.append(v[n] - (o[0] + o[1]) / 2)
+                if len(e) >= 20:
+                    B.setdefault(m, {}).setdefault(str(k), {})[n] = round(moyenne(e), 2)
+    return B
+
+
+def calcul_scores(P, V, aujourdhui):
+    """Erreur moyenne et biais de chaque modèle, mois par mois."""
+    # De 8 à 10 jours : nos propres prévisions archivées, seules disponibles
+    for l in lire_csv("donnees/previsions.csv"):
+        d = dt.date.fromisoformat(l["jour"])
+        k = (d - dt.date.fromisoformat(l["emission"])).days
+        if 8 <= k <= HORIZON and l["modele"] in P:
+            P[l["modele"]].setdefault(k, {})[d] = float(l["prevision"])
+
+    def famille(q, k):
+        S = [P[m].get(k, {}) for m in q]
+        return {d: moyenne([x[d] for x in S]) for d in set.intersection(*map(set, S))}
+
+    lignes = []
+    premier = min(d for m in P for S in P[m].values() for d in S)
+    mois = sorted({(d.year, d.month) for d in V if dt.date(d.year, d.month, 1) >= premier})
+    for nom in [*TOUS, "moyenne", *FAMILLES]:
+        for k in range(HORIZON + 1):
+            S = P[nom].get(k, {}) if nom in P else melange(P, k) if nom == "moyenne" else famille(FAMILLES[nom][1], k) if nom in FAMILLES else {}
+            for a, m in mois:
+                e = [x - V[d] for d, x in S.items() if d in V and (d.year, d.month) == (a, m)]
+                if e:
+                    lignes.append({"mois": f"{a}-{m:02d}", "modele": nom, "echeance": k, "jours": len(e),
+                                   "biais": round(moyenne(e), 2), "erreur": round(moyenne([abs(x) for x in e]), 2)})
+    return lignes
+
+
+def jours_prevus(M, F, biais, aujourdhui):
+    """{modèle: {jour: indicateur}} : dans chaque station, les heures mesurées remplacent les heures prévues."""
+    J = {m: {} for m in F}
+    for m in F:
+        for k in range(-3, HORIZON + 1):
+            d = aujourdhui + k * JOUR
+            N, X = fenetres(d)
+            B = biais.get(m, {}).get(str(max(k, 0)), {}) if k <= ECHEANCE_BIAIS else {}
+            v = {}
+            for n in NOMS:
+                c, T, O = PART_BIAIS * B.get(n, 0.0), F[m].get(n, {}), M[n]
+
+                def suite(heures, i):
+                    return [O[t][i] if t in O and O[t][i] is not None else T[t] - c if t in T else None for t in heures]
+
+                a, b = suite(N, 1), suite(X, 2)
+                if None not in a and None not in b[:12]:
+                    v[n] = (min(a) + max(x for x in b if x is not None)) / 2
+            x = national(v, d.month, DECALAGES)
+            if x is not None:
+                J[m][d] = x
+    return J
+
+
+def projection(V, J, part, aujourdhui):
+    """Projection du mois en cours par modèle, prévision retenue et fourchette à 80 %."""
+    n = calendar.monthrange(aujourdhui.year, aujourdhui.month)[1]
+    jours = [aujourdhui.replace(day=i + 1) for i in range(n)]
+    ens = {}
+    for d in sorted({d for m in J for d in J[m]}):
+        q = [J[m][d] for m in recette((d - aujourdhui).days) if d in J.get(m, {})]
+        if q:
+            ens[d] = moyenne(q)
+    trous = [d for d in jours if d < aujourdhui and d not in V and d not in ens]
+
+    def valeur(d, S):
+        if d < aujourdhui and d in V:
+            return V[d]
+        return S.get(d, ens.get(d, normale(d)))
+
+    par = {m: moyenne([valeur(d, J[m]) for d in jours]) for m in J}
+    # Incertitude cumulée : erreurs des prévisions, puis variabilité naturelle au-delà de 10 jours
+    erreur, liens, e, lien = SOCLE["erreur"], SOCLE["liens"], [], []
+    for d in jours:
+        k = (d - aujourdhui).days
+        if k >= 0:
+            e.append(erreur[k] * (part if k == 0 else 1) if k <= HORIZON else max(SOCLE["sigma"][d.month - 1], erreur[-1]))
+            lien.append(liens[k] if k < len(liens) else SOCLE["persistance"])
+    var = 0.0
+    for i in range(len(e)):
+        rho = 1.0
+        for j in range(i, len(e)):
+            var += (1 if i == j else 2) * e[i] * e[j] * rho
+            rho *= lien[j]
+    marge = 1.28 * math.sqrt(var) / n
+    courbe, s = [], 0.0
+    for i, d in enumerate(jours):
+        s += valeur(d, ens)
+        courbe.append(s / (i + 1))
+    return {"jours": jours, "ens": ens, "par": par, "centre": courbe[-1], "bas": courbe[-1] - marge, "haut": courbe[-1] + marge,
+            "courbe": courbe, "trous": trous}
+
+
+# ---------- sorties ----------
+def image(V, J, R, aujourdhui):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager as fm
+    for p in ("Regular", "Bold"):
+        fm.fontManager.addfont(f"polices/Inter-{p}.otf")
+    plt.rcParams["font.family"] = "Inter"
+    noir, gris, rouge = "#1a1a1a", "#666666", "#e34a1c"
+    teintes = {"ecmwf_aifs025_single": "#1b9e77", "ecmwf_ifs": "#2a78d6", "icon_global": "#8a5cd1"}
+    J1, fin = R["jours"][0], R["jours"][-1]
+    x = lambda d: (d - J1).days + 1
+    fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
+    haut, bas = fig.add_axes([.055, .47, .80, .315]), fig.add_axes([.055, .155, .80, .235])
+    obs = []   # jours mesurés, sans interruption depuis le 1er du mois
+    for d in R["jours"]:
+        if d >= aujourdhui or d not in V:
+            break
+        obs.append(d)
+    suite = obs[-1] + JOUR if obs else J1
+    depart = [(x(obs[-1]), V[obs[-1]])] if obs else []
+    haut.plot([x(d) for d in R["jours"]], [normale(d) for d in R["jours"]], color="#999", lw=2, ls=(0, (5, 4)), zorder=2, label="Normale")
+    for m, nom in MODELES.items():
+        P = depart + [(x(d), J[m][d]) for d in sorted(J.get(m, {})) if suite <= d <= fin]
+        if P:
+            haut.plot(*zip(*P), color=teintes[m], lw=1.8, zorder=3, marker="o" if len(P) < 3 else None, label=nom)
+    P = depart + [(x(d), R["ens"][d]) for d in sorted(R["ens"]) if suite <= d <= fin]
+    haut.plot(*zip(*P), color=rouge, lw=4, zorder=4, marker="o" if len(P) < 3 else None, label="Projection retenue")
+    if obs:
+        haut.plot([x(d) for d in obs], [V[d] for d in obs], color=noir, lw=3.2, marker="o", ms=6, zorder=5, label="Mesuré")
+    haut.set_title("Indicateur de chaque jour", loc="left", fontsize=17, fontweight="bold", color=noir, pad=30)
+    L = dict(zip(*reversed(haut.get_legend_handles_labels())))
+    ordre = [q for q in ("Mesuré", "Projection retenue", *MODELES.values(), "Normale") if q in L]
+    haut.legend([L[q] for q in ordre], ordre, loc="lower left", bbox_to_anchor=(-.012, .985), ncol=6,
+                frameon=False, fontsize=13.5, handlelength=1.3, columnspacing=1.3)
+    C, i0 = R["courbe"], len(obs)
+    X = list(range(1, len(C) + 1))
+    if i0:
+        bas.plot(X[:i0], C[:i0], color=noir, lw=3.2, zorder=4)
+    p0 = max(i0 - 1, 0)
+    marge = (R["haut"] - R["bas"]) / 2
+    pas = max(len(X) - 1 - p0, 1)
+    Z = [marge * math.sqrt((i - p0) / pas) for i in range(p0, len(X))]
+    bas.fill_between(X[p0:], [c - q for c, q in zip(C[p0:], Z)], [c + q for c, q in zip(C[p0:], Z)], color=rouge, alpha=.16, lw=0)
+    bas.plot(X[p0:], C[p0:], color=rouge, lw=3.2, zorder=3)
+    bas.plot(X[-1], C[-1], "o", ms=11, color=rouge, mec="white", mew=2, zorder=5, clip_on=False)
+    norm = SOCLE["mensuelles"][aujourdhui.month - 1]
+    bas.axhline(norm, color="#999", lw=2, ls=(0, (5, 4)), zorder=2)
+    bas.set_title("Moyenne du mois, jour après jour", loc="left", fontsize=17, fontweight="bold", color=noir, pad=10)
+    bas.annotate(f"{nb(R['centre'])} °C", (X[-1], C[-1]), xytext=(18, 4), textcoords="offset points", va="center",
+                 fontsize=27, fontweight="bold", color=rouge, annotation_clip=False)
+    bas.annotate(f"entre {nb(R['bas'])} et {nb(R['haut'])}", (X[-1], C[-1]), xytext=(18, -22), textcoords="offset points",
+                 va="center", fontsize=14, color=gris, annotation_clip=False)
+    y0, y1 = bas.get_ylim()
+    ecart = (norm - C[-1]) / (y1 - y0) * .235 * 9 * 72   # en points, pour éviter que les étiquettes se touchent
+    decale = -44 - ecart if -44 < ecart <= -8 else 0 if not -8 < ecart < 30 else 32 - ecart
+    bas.annotate(f"normale {nb(norm)}", (X[-1], norm), xytext=(18, decale), textcoords="offset points", va="center",
+                 fontsize=14, color=gris, annotation_clip=False)
+    for a in (haut, bas):
+        a.set_xlim(.5, len(X) + .5)
+        a.set_xticks([1, 5, 10, 15, 20, 25, len(X)])
+        a.grid(axis="y", color="#e6e6e6")
+        a.set_axisbelow(True)
+        a.tick_params(length=0, labelsize=14, colors="#555", pad=7)
+        a.locator_params(axis="y", nbins=5, integer=True)
+        entiers = all(abs(v - round(v)) < 1e-6 for v in a.get_yticks())
+        a.yaxis.set_major_formatter(lambda v, _, n=0 if entiers else 1: f"{nb(v, n)}°")
+        if i0:
+            a.axvline(i0 + .5, color="#bbb", lw=1.2, zorder=1)
+        for s in a.spines.values():
+            s.set_visible(False)
+    haut.set_xticklabels([])
+    fig.text(.03, .935, f"Indicateur thermique national : {MOIS[aujourdhui.month - 1]} {aujourdhui.year}", fontsize=26, fontweight="bold", color=noir)
+    fig.text(.03, .892, "Température moyenne de la France, 30 stations. " + (f"Mesures jusqu'au {date_fr(obs[-1])}, puis projection" if obs
+             else f"Projection au {date_fr(aujourdhui)}"), fontsize=16.5, color=gris)
+    fig.text(.97, .06, "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
+    fig.text(.97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
+    fig.savefig("images/itn.png")
+    plt.close(fig)
+
+
+def readme(T, V, J, R, H, M, scores, alertes, aujourdhui):
+    dernier = max(H)
+    local = dernier.astimezone(PARIS)
+    jours = [d for d in R["jours"] if d in V and d < aujourdhui]
+    mois = f"{MOIS[aujourdhui.month - 1]} {aujourdhui.year}"
+    norm = SOCLE["mensuelles"][aujourdhui.month - 1]
+    E = extremes(M, aujourdhui)
+    L = [f"# Indicateur thermique national : {mois}", "",
+         "Température moyenne de la France, d'après 30 stations de Météo-France.", "",
+         f"Dernières mesures : **{date_fr(local.date(), True)} à {local.hour} h**, heure de Paris ({nb(H[dernier])} °C en moyenne dans les 30 stations).", "",
+         "| | Température moyenne | Écart à la normale |", "|---|---|---|"]
+    if jours:
+        x = moyenne([V[d] for d in jours])
+        L.append(f"| Mois jusqu'au {date_fr(jours[-1])} (mesuré) | {nb(x, 2)} °C | {nb(x - moyenne([normale(d) for d in jours]), 1, True)} °C |")
+    if aujourdhui in R["ens"]:
+        x = R["ens"][aujourdhui]
+        L.append(f"| Journée du {date_fr(aujourdhui)} (mesures, puis prévision) | {nb(x)} °C | {nb(x - normale(aujourdhui), 1, True)} °C |")
+    L += [f"| **Projection pour {mois}** | **{nb(R['centre'])} °C** | **{nb(R['centre'] - norm, 1, True)} °C** |",
+          f"| Fourchette (8 chances sur 10, indicative) | {nb(R['bas'])} à {nb(R['haut'])} °C | |",
+          f"| Normale 1991-2020 {de(MOIS[aujourdhui.month - 1])} | {nb(norm)} °C | |", ""]
+    if alertes:
+        L += ["> **À vérifier :** " + " ; ".join(alertes), ""]
+    L += ["![Indicateur thermique national](images/itn.png)", "", "*Image refaite une fois par jour ; chiffres actualisés chaque heure.*", ""]
+    a = {n: e[0] for n, e in E.items() if e[0] is not None}
+    b = {n: e[1] for n, e in E.items() if e[1] is not None}
+    if len(a) >= MINI:
+        L += [f"## Aujourd'hui, {date_fr(aujourdhui)}, jusqu'à présent", "", "| | Moyenne des stations | Station la plus basse | Station la plus haute |", "|---|---|---|---|"]
+        for titre, q in (("Température minimale", a), ("Température maximale", b)):
+            if len(q) >= MINI:
+                i, s = min(q, key=q.get), max(q, key=q.get)
+                L.append(f"| {titre} | {nb(moyenne(list(q.values())))} °C | {i}, {nb(q[i])} °C | {s}, {nb(q[s])} °C |")
+        L += ["", "Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).", ""]
+    L += ["## Projection du mois par modèle", "", "| Modèle | Fin de mois |", "|---|---|"]
+    L += [f"| {nom} | {nb(R['par'][m], 2)} °C |" for m, nom in TOUS.items() if m in R["par"]]
+    L += [f"| **Projection retenue** | **{nb(R['centre'], 2)} °C** |", ""]
+    reste = (R["jours"][-1] - aujourdhui).days - HORIZON
+    if reste > 0:
+        L += [f"Au-delà de {HORIZON} jours, la fin du mois ({reste} jour{'s' * (reste > 1)}) est complétée par la normale.", ""]
+    L += ["## Prévision jour par jour", "", "| Jour | " + " | ".join(TOUS.values()) + " | Retenu | Normale |", "|---|" + "---|" * 7]
+    for k in range(HORIZON + 1):
+        d = aujourdhui + k * JOUR
+        L.append(f"| {date_fr(d)} | " + " | ".join(nb(J.get(m, {}).get(d)) for m in TOUS) + f" | **{nb(R['ens'].get(d))}** | {nb(normale(d))} |")
+    L += ["", "Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.", ""]
+    mm = sorted({r["mois"] for r in scores})
+    if mm:
+        a, m = map(int, mm[-1].split("-"))
+        S = {(r["modele"], int(r["echeance"])): r for r in scores if r["mois"] == mm[-1]}
+        noms = {**TOUS, "moyenne": "Projection retenue"}
+        n = max(int(r["jours"]) for r in S.values())
+
+        def ligne(k):
+            t = max(int(S[q]["jours"]) for q in S if q[1] == k)
+            return f"{k} jour{'s' * (k > 1)} avant" + (f" (sur {t} jour{'s' * (t > 1)})" if k > 7 else "")
+
+        def cellules(q, k):
+            e = {f: float(S[f, k]["erreur"]) for f in q if (f, k) in S}
+            return e and " | ".join("–" if f not in e else f"**{nb(e[f], 2)} °C**" if e[f] == min(e.values()) else f"{nb(e[f], 2)} °C" for f in q)
+
+        L += [f"## Quel modèle est le meilleur ? {MOIS[m - 1].capitalize()} {a}", "",
+              f"Erreur moyenne sur l'indicateur quotidien, prévisions brutes, {n} jour{'s' * (n > 1)}. En gras, le meilleur.", "",
+              "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * 6]
+        L += [f"| {ligne(k)} | {cellules(noms, k)} |" for k in range(1, HORIZON + 1) if cellules(noms, k)]
+        L += ["", "## Déterministes ou ensembles ?", "",
+              "Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision unique, ou la moyenne de 51 scénarios.", "",
+              "| | " + " | ".join(t for t, _ in FAMILLES.values()) + " |", "|---|---|---|",
+              f"| **Projection pour {mois}** | " + " | ".join(
+                  "–" if not all(m in R["par"] for m in q) else f"{nb(moyenne([R['par'][m] for m in q]), 2)} °C" for _, q in FAMILLES.values()) + " |"]
+        L += [f"| Erreur {ligne(k)} | {cellules(FAMILLES, k)} |" for k in range(1, HORIZON + 1) if all((f, k) in S for f in FAMILLES)]
+        L += ["", "De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour après jour.", ""]
+    bouts = lire_csv("donnees/mensuel.csv")[-12:]
+    if bouts:
+        L += ["## Mois terminés", "", "| Mois | Indicateur | Normale | Écart |", "|---|---|---|---|"]
+        for r in reversed(bouts):
+            a, m = map(int, r["mois"].split("-"))
+            L.append(f"| {MOIS[m - 1]} {a} | {nb(float(r['moyenne']), 2)} °C | {nb(float(r['normale']))} °C | {nb(float(r['moyenne']) - float(r['normale']), 1, True)} °C |")
+        L.append("")
+    p = SOCLE["erreur_periode"]
+    L += ["## Méthode", "",
+          "- **Indicateur :** dans chaque station, (température minimale + température maximale) / 2, puis moyenne simple des 30 stations. "
+          "Une station sans donnée est compensée par son écart habituel au reste du pays.",
+          "- **Mesures :** données en direct de Météo-France, remplacées après environ deux jours par les fichiers quotidiens contrôlés. "
+          f"Au-delà de {nb(TOLERANCE, 2)} °C d'écart entre les deux, une alerte s'affiche.",
+          "- **Prévisions :** minimales et maximales tirées des températures horaires de chaque modèle dans les 30 stations, jusqu'à 10 jours (environ 7 pour ICON Global). "
+          "La moitié du biais des 30 derniers jours est corrigée dans chaque station, jusqu'à 5 jours d'échéance.",
+          "- **Normales :** calculées sur 1991-2020 avec les mêmes 30 stations.",
+          f"- **Fourchette :** erreurs des prévisions du {date_fr(dt.date.fromisoformat(p[0]), True)} au {date_fr(dt.date.fromisoformat(p[1]), True)} jusqu'à 7 jours, "
+          "prolongées jusqu'à 10 jours, puis variabilité naturelle. Elle est indicative.",
+          "- **Stations :** " + ", ".join(NOMS) + ".",
+          "- Ce calcul reproduit l'indicateur de Météo-France, mais n'est pas une publication officielle.", "",
+          "## Fichiers", "",
+          "- `donnees/journalier.csv` : indicateur de chaque jour depuis 2025", "- `donnees/horaires_AAAA.csv` : température moyenne des 30 stations, heure par heure",
+          "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
+          "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés",
+          "- `donnees/socle.json` : normales et marges d'erreur", "",
+          "Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
+          "Réalisation : @MeteoPedagogie"]
+    with open("README.md", "w", encoding="utf-8") as f:
+        f.write("\n".join(L) + "\n")
+
+
+def principal(tout, maintenant):
+    if not SOCLE:
+        raise ValueError("donnees/socle.json absent : lancer socle.py")
+    aujourdhui = maintenant.date()
+    etat = json.load(open("donnees/etat.json", encoding="utf-8")) if os.path.exists("donnees/etat.json") else {}
+    alertes = []
+
+    # 1. Mesures en direct, et température moyenne du pays heure par heure
+    M = mesures(maintenant)
+    H = {}
+    for a in (aujourdhui.year - 1, aujourdhui.year):
+        for r in lire_csv(f"donnees/horaires_{a}.csv"):
+            H[dt.datetime.fromisoformat(r["heure_utc"].replace("Z", "+00:00"))] = float(r["temperature"])
+    neuves = set()
+    for h in sorted({t for n in NOMS for t in M[n]}):
+        x = national({n: M[n][h][0] for n in NOMS if h in M[n]}, h.month, DECALAGES)
+        if x is not None:
+            H[h] = round(x, 2)
+            neuves.add(h.year)
+    H = dict(sorted(H.items()))
+    for a in neuves:
+        ecrire_csv(f"donnees/horaires_{a}.csv", ["heure_utc", "temperature"],
+                   [{"heure_utc": f"{t:%Y-%m-%dT%H:%MZ}", "temperature": x} for t, x in H.items() if t.year == a])
+    retard = (maintenant - max(H)) / HEURE
+    if retard > 6:
+        alertes.append(f"aucune mesure récente depuis {retard:.0f} heures")
+    muettes = [n for n in NOMS if not M[n] or max(M[n]) < maintenant - 24 * HEURE]
+    if muettes:
+        alertes.append("sans mesure depuis 24 heures : " + ", ".join(muettes))
+
+    # 2. Une fois par jour : fichiers contrôlés de Météo-France
+    quotidien = tout or (etat.get("jour") != aujourdhui.isoformat() and maintenant.hour >= 9)
+    Q = quotidiens("latest", dt.date(2025, 1, 1), aujourdhui) if quotidien else {}
+    T = journalier(M, Q, lire_csv("donnees/journalier.csv"), aujourdhui)
+    ecrire_csv("donnees/journalier.csv", ["date", "officiel", "direct", "ecart", "retenu", "tn", "tx", "stations"], T.values())
+    V = {d: float(r["retenu"]) for d, r in T.items() if r["retenu"] != ""}
+    for d, r in T.items():
+        if d >= aujourdhui - 5 * JOUR and r["ecart"] != "" and abs(float(r["ecart"])) > TOLERANCE:
+            alertes.append(f"{nb(abs(float(r['ecart'])), 2)} °C d'écart entre le direct et les données contrôlées le {date_fr(d)}")
+    controle = [d for d, r in T.items() if r["officiel"] != ""]
+    if controle and aujourdhui - max(controle) > 6 * JOUR:
+        alertes.append(f"fichiers de Météo-France non mis à jour depuis le {date_fr(max(controle))}")
+
+    # 3. Une fois par jour : scores et biais des modèles, mois terminés
+    if quotidien:
+        A = anciennes_previsions(aujourdhui - 40 * JOUR, aujourdhui - 2 * JOUR)
+        biais = biais_stations(A, Q, max(V))
+        if biais:
+            json.dump(biais, open("donnees/biais.json", "w", encoding="utf-8"), ensure_ascii=False)
+        neufs = calcul_scores(national_prevu(A, DECALAGES), V, aujourdhui) if biais else []
+        faits = {r["mois"] for r in neufs}
+        ecrire_csv("donnees/scores.csv", ["mois", "modele", "echeance", "jours", "biais", "erreur"],
+                   sorted([r for r in lire_csv("donnees/scores.csv") if r["mois"] not in faits] + neufs,
+                          key=lambda r: (r["mois"], r["modele"], int(r["echeance"]))))
+        finis = {}
+        for d in V:
+            finis.setdefault((d.year, d.month), []).append(V[d])
+        ecrire_csv("donnees/mensuel.csv", ["mois", "moyenne", "normale"],
+                   [{"mois": f"{a}-{m:02d}", "moyenne": round(moyenne(v), 2), "normale": SOCLE["mensuelles"][m - 1]}
+                    for (a, m), v in sorted(finis.items())
+                    if (a, m) != (aujourdhui.year, aujourdhui.month) and len(v) == calendar.monthrange(a, m)[1]])
+
+    # 4. Prévisions et projection
+    biais = json.load(open("donnees/biais.json", encoding="utf-8")) if os.path.exists("donnees/biais.json") else {}
+    J = jours_prevus(M, previsions(), biais, aujourdhui)
+    faites = [e[2] + e[3] for e in extremes(M, aujourdhui).values()]
+    R = projection(V, J, 1 - moyenne(faites) / 48, aujourdhui)
+    if R["trous"]:
+        alertes.append("jours sans donnée : " + ", ".join(date_fr(d) for d in R["trous"]))
+    if quotidien:
+        cle = aujourdhui.isoformat()
+        L = [r for r in lire_csv("donnees/previsions.csv") if r["emission"] != cle]
+        L += [{"emission": cle, "jour": d.isoformat(), "modele": m, "prevision": round(J[m][d], 2)} for m in J for d in sorted(J[m]) if d >= aujourdhui]
+        ecrire_csv("donnees/previsions.csv", ["emission", "jour", "modele", "prevision"], L)
+        L = [r for r in lire_csv("donnees/projections.csv") if r["emission"] != cle]
+        L.append({"emission": cle, "mois": cle[:7], **{m: round(x, 2) for m, x in R["par"].items()},
+                  "moyenne": round(R["centre"], 2), "bas": round(R["bas"], 2), "haut": round(R["haut"], 2)})
+        ecrire_csv("donnees/projections.csv", ["emission", "mois", *TOUS, "moyenne", "bas", "haut"], L)
+        image(V, J, R, aujourdhui)
+        etat["jour"] = cle
+    readme(T, V, J, R, H, M, lire_csv("donnees/scores.csv"), alertes, aujourdhui)
+    etat["succes"] = maintenant.isoformat(timespec="minutes")
+    print(f"{aujourdhui} : dernière mesure {max(H):%d/%m %H h} UTC, projection {R['centre']:.2f} [{R['bas']:.2f} ; {R['haut']:.2f}], {R['par']}")
+    return etat, alertes
+
+
+def lancer(tout=False):
+    """Un échec passager n'alerte pas ; un vrai problème fait échouer la tâche une seule fois par jour (e-mail de GitHub)."""
+    maintenant = dt.datetime.now(UTC)
+    chemin = "donnees/etat.json"
+    try:
+        etat, alertes = principal(tout, maintenant)
+    except Exception as e:
+        print("ÉCHEC :", type(e).__name__, e)
+        if tout:
+            raise
+        etat = json.load(open(chemin, encoding="utf-8")) if os.path.exists(chemin) else {}
+        dernier = etat.get("succes")
+        vieux = not dernier or maintenant - dt.datetime.fromisoformat(dernier) > 6 * HEURE
+        alertes = [f"mise à jour impossible ({type(e).__name__})"] if vieux else []
+    code = 0
+    if alertes:
+        print("À VÉRIFIER :", " ; ".join(alertes))
+        if etat.get("alerte") != maintenant.date().isoformat():
+            etat["alerte"], code = maintenant.date().isoformat(), 1
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(etat, f, ensure_ascii=False, indent=1)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(lancer("--tout" in sys.argv))
