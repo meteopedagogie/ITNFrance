@@ -59,6 +59,7 @@ def telecharger(url, params=None, essais=4):
             return r
         except requests.RequestException as e:
             erreur = e
+            print(f"Nouvel essai ({type(e).__name__} {getattr(e.response, 'status_code', '')}) : {url[:90]}")
             if i < essais - 1:   # 429 : trop de demandes dans la minute
                 time.sleep(65 if getattr(e.response, "status_code", 0) == 429 else 5 * 2 ** i)
     raise erreur
@@ -92,10 +93,11 @@ def quotidiens(motif, debut, fin):
         change = dt.date.fromisoformat(s["dernier_jour_poste"]) if s["poste_suivant"] else None
         for u in urls[s["departement"]]:
             with gzip.open(io.BytesIO(telecharger(u).content), "rt", encoding="utf-8", errors="replace") as f:
-                for l in csv.DictReader(f, delimiter=";"):
+                # ces fichiers couvrent tout un département : on ne décode que les lignes de la station
+                codes = tuple({c for q in (s["poste"], s["poste_suivant"]) if q for c in (q + ";", q.lstrip("0") + ";")})
+                entete = next(f)
+                for l in csv.DictReader((x for x in f if x.lstrip(' "').startswith(codes)), entete.strip().split(";"), delimiter=";"):
                     p = l["NUM_POSTE"].strip().zfill(8)
-                    if p not in (s["poste"], s["poste_suivant"]):
-                        continue
                     d = dt.datetime.strptime(l["AAAAMMJJ"], "%Y%m%d").date()
                     if not debut <= d <= fin or (change and (p == s["poste"]) != (d <= change)):
                         continue
