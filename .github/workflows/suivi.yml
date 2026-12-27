@@ -27,7 +27,7 @@ jobs:
       - name: Mettre a jour
         run: python itn.py ${{ github.event_name == 'workflow_dispatch' && '--tout' || '' }}
         env:
-          METEOFRANCE_CLE: ${{ secrets.METEOFRANCECLE }}
+          METEOFRANCE_CLE: ${{ secrets.METEOFRANCECLE || secrets.ITNFRANCE }}
       - name: Enregistrer
         if: always()
         run: |
