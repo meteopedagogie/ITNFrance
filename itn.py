@@ -442,7 +442,7 @@ def image_annee(B, reperes):
     haut.set_ylim(min(bornes[0], -.25 * et if bornes[0] < 0 else -.05 * et) - .16 * et, max(bornes[1], .5 * et) + .16 * et)
     for m, (e, fini) in B["mois"].items():
         haut.bar(milieux[m - 1], e, width=21, color=rouge if e > 0 else bleu, alpha=1 if fini else .45, zorder=2)
-        haut.annotate(nb(e, 1, True), (milieux[m - 1], e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
+        haut.annotate(nb(round(e, 2), 1, True), (milieux[m - 1], e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
                       va="bottom" if e >= 0 else "top", fontsize=16, fontweight="bold", color=noir)
     haut.set_yticks([])
     haut.set_xticks(milieux)
