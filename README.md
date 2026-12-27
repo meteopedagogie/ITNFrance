@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **27 décembre 2026 à 22 h**, heure de Paris (9,1 °C en moyenne dans les 30 stations).
+Dernières mesures : **27 décembre 2026 à 23 h**, heure de Paris (9,2 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -52,7 +52,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
 | 27 décembre | 8,4 | 8,4 | 8,4 | 8,4 | 8,3 | **8,4** | 5,6 |
-| 28 décembre | 10,1 | 10,0 | 9,9 | 9,9 | 9,7 | **10,0** | 5,6 |
+| 28 décembre | 10,1 | 10,0 | 9,9 | 9,8 | 9,7 | **10,0** | 5,6 |
 | 29 décembre | 9,8 | 9,2 | 8,9 | 9,4 | 9,1 | **9,3** | 5,6 |
 | 30 décembre | 8,2 | 7,9 | 7,8 | 8,0 | 7,8 | **8,0** | 5,6 |
 | 31 décembre | 8,1 | 7,3 | 7,5 | 7,5 | 6,7 | **7,6** | 5,6 |
@@ -85,7 +85,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,88 °C | 7,84 °C |
+| **Projection pour décembre 2026** | 7,88 °C | 7,83 °C |
 | Erreur 1 jour avant | **0,37 °C** | 0,81 °C |
 | Erreur 2 jours avant | **0,41 °C** | 0,82 °C |
 | Erreur 3 jours avant | **0,42 °C** | 0,73 °C |
