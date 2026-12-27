@@ -23,7 +23,7 @@ Dernières mesures : **28 décembre 2026 à 0 h**, heure de Paris (9,1 °C en mo
 | Écart à la normale depuis le 1er janvier (au 26 décembre) | **+2,17 °C** |
 | Température moyenne depuis le 1er janvier | 15,25 °C |
 | **Projection pour l'année 2026** | **15,16 °C** (± 0,01) |
-| **Écart à la normale projeté pour l'année 2026** | **+2,18 °C** |
+| **Écart à la normale projeté pour l'année 2026** | **+2,19 °C** |
 
 ![Année 2026 en France](images/itn_annee_2026.png)
 
@@ -42,21 +42,21 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 |---|---|
 | Européen IA (AIFS) | 7,91 °C |
 | Européen classique (IFS) | 7,85 °C |
-| ICON Global | 7,84 °C |
+| ICON Global | 7,86 °C |
 | Ensemble IA (AIFS) | 7,86 °C |
 | Ensemble classique (IFS) | 7,83 °C |
-| **Projection retenue** | **7,86 °C** |
+| **Projection retenue** | **7,87 °C** |
 
 ## Prévision jour par jour
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
 | 27 décembre | 8,4 | 8,4 | 8,4 | 8,4 | 8,4 | **8,4** | 5,6 |
-| 28 décembre | 10,1 | 10,0 | 9,9 | 9,8 | 9,7 | **10,0** | 5,6 |
-| 29 décembre | 9,8 | 9,2 | 8,9 | 9,4 | 9,1 | **9,3** | 5,6 |
-| 30 décembre | 8,2 | 7,9 | 7,8 | 8,0 | 7,9 | **8,0** | 5,6 |
-| 31 décembre | 8,1 | 7,3 | 7,5 | 7,5 | 7,0 | **7,6** | 5,6 |
-| 1er janvier | 7,1 | 5,9 | 7,2 | 6,6 | 5,8 | **6,7** | 5,6 |
+| 28 décembre | 10,1 | 10,0 | 10,0 | 9,8 | 9,7 | **10,0** | 5,6 |
+| 29 décembre | 9,8 | 9,2 | 9,1 | 9,4 | 9,1 | **9,3** | 5,6 |
+| 30 décembre | 8,2 | 7,9 | 8,1 | 8,0 | 7,9 | **8,0** | 5,6 |
+| 31 décembre | 8,1 | 7,3 | 7,7 | 7,5 | 7,0 | **7,7** | 5,6 |
+| 1er janvier | 7,1 | 5,9 | 7,4 | 6,6 | 5,8 | **6,8** | 5,6 |
 | 2 janvier | 5,5 | 4,6 | 9,8 | 6,3 | 5,9 | **6,4** | 5,5 |
 | 3 janvier | 3,3 | 2,6 | 7,6 | 4,3 | 3,9 | **4,3** | 5,5 |
 | 4 janvier | 2,1 | 1,9 | – | 3,7 | 3,2 | **2,7** | 5,5 |
