@@ -459,7 +459,7 @@ def image_annee(B, reperes):
     for rep, c in zip(reperes, teintes):
         pts = [(q(dt.date(an, d.month, d.day)), v) for d, v in zip(rep["jours"], rep["courbe"]) if (d.month, d.day) != (2, 29)]
         bas.plot(*zip(*pts), color=c, lw=2.4, zorder=2)
-        etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['moyenne'])} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
+        etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['courbe'][-1], 1, True)} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
         valeurs += rep["courbe"][10:]   # leurs tout premiers jours peuvent sortir du cadre
     if C:
         X = [q(d) for d in B["jours"]]
@@ -470,9 +470,11 @@ def image_annee(B, reperes):
         if P:
             bas.plot([x] + [q(d) for d, _ in P["suite"]], [y] + [v for _, v in P["suite"]], color=rouge, lw=3.4, zorder=5)
             x, y = q(P["suite"][-1][0]), P["suite"][-1][1]
-            etiquettes.append((y, f"{nb(P['centre'])} °C", 27, rouge, "bold"))
-        else:
-            etiquettes.append((y, f"{nb(B['moyenne'])} °C" if B["complet"] else f"{nb(y, 1, True)} °C", 27, noir, "bold"))
+        # l'anomalie en grand ; la température de l'année juste dessous, en fin d'année
+        c = rouge if P else noir
+        etiquettes.append((y, f"{nb(y, 1, True)} °C", 27, c, "bold"))
+        if P or B["complet"]:
+            etiquettes.append((y - 1e-6, f"projection ({nb(P['centre'])} °C)" if P else f"soit {nb(B['moyenne'])} °C", 15, c, "bold"))
         bas.plot(x, y, "o", ms=11, color=rouge if P else noir, mec="white", mew=2, zorder=6, clip_on=False)
     b0, b1 = min(-.4, min(valeurs)), max(2.0, max(valeurs))
     bas.set_ylim(b0 - .08 * (b1 - b0), b1 + .12 * (b1 - b0))
@@ -527,6 +529,7 @@ def readme_annee(B, aujourdhui):
         if B["projection"]:
             p = B["projection"]
             L.append(f"| **Projection pour l'année {an}** | **{nb(p['centre'], 2)} °C** (± {nb(p['marge'], 2)}) |")
+            L.append(f"| **Écart à la normale projeté pour l'année {an}** | **{nb(p['suite'][-1][1], 2, True)} °C** |")
         L.append("")
     L += [f"![Année {an} en France](images/itn_annee_{an}.png)", ""]
     if not B["projection"] and not B["complet"]:
