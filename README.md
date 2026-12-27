@@ -32,7 +32,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Européen IA (AIFS) | 7,90 °C |
 | Européen classique (IFS) | 7,84 °C |
 | ICON Global | 7,83 °C |
-| Ensemble IA (AIFS) | 7,82 °C |
+| Ensemble IA (AIFS) | 7,83 °C |
 | Ensemble classique (IFS) | 7,79 °C |
 | **Projection retenue** | **7,86 °C** |
 
@@ -41,16 +41,16 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
 | 27 décembre | 8,4 | 8,4 | 8,3 | 8,3 | 8,3 | **8,4** | 5,8 |
-| 28 décembre | 10,1 | 9,9 | 9,9 | 9,8 | 9,6 | **10,0** | 5,8 |
+| 28 décembre | 10,1 | 9,9 | 9,9 | 9,7 | 9,6 | **10,0** | 5,8 |
 | 29 décembre | 9,7 | 9,1 | 8,8 | 9,1 | 8,9 | **9,2** | 5,8 |
-| 30 décembre | 8,1 | 7,8 | 7,8 | 7,6 | 7,6 | **7,9** | 5,7 |
-| 31 décembre | 8,0 | 7,2 | 7,4 | 6,9 | 6,5 | **7,5** | 5,7 |
-| 1er janvier | 6,9 | 5,7 | 7,1 | 6,1 | 5,4 | **6,6** | 5,7 |
-| 2 janvier | 5,1 | 4,1 | 9,5 | 6,8 | 5,2 | **6,1** | 5,7 |
-| 3 janvier | 3,0 | 2,0 | 7,3 | 5,6 | 3,4 | **4,2** | 5,7 |
-| 4 janvier | 1,7 | 1,3 | – | 4,3 | 2,6 | **2,5** | 5,6 |
-| 5 janvier | 3,6 | 3,3 | – | 5,0 | 3,4 | **3,8** | 5,6 |
-| 6 janvier | 8,2 | 8,7 | – | 6,8 | 5,2 | **7,2** | 5,6 |
+| 30 décembre | 8,1 | 7,8 | 7,8 | 7,8 | 7,6 | **7,9** | 5,7 |
+| 31 décembre | 8,0 | 7,2 | 7,4 | 7,3 | 6,5 | **7,5** | 5,7 |
+| 1er janvier | 6,9 | 5,7 | 7,1 | 6,3 | 5,4 | **6,6** | 5,7 |
+| 2 janvier | 5,1 | 4,1 | 9,5 | 5,5 | 5,2 | **5,9** | 5,7 |
+| 3 janvier | 3,0 | 2,0 | 7,3 | 3,6 | 3,4 | **3,9** | 5,7 |
+| 4 janvier | 1,7 | 1,3 | – | 2,9 | 2,6 | **2,1** | 5,6 |
+| 5 janvier | 3,6 | 3,3 | – | 3,7 | 3,4 | **3,5** | 5,6 |
+| 6 janvier | 8,2 | 8,7 | – | 4,9 | 5,2 | **6,8** | 5,6 |
 
 Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
@@ -74,7 +74,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,87 °C | 7,80 °C |
+| **Projection pour décembre 2026** | 7,87 °C | 7,81 °C |
 | Erreur 1 jour avant | **0,37 °C** | 0,81 °C |
 | Erreur 2 jours avant | **0,41 °C** | 0,82 °C |
 | Erreur 3 jours avant | **0,42 °C** | 0,73 °C |
