@@ -2,7 +2,7 @@ name: Suivi horaire ITN
 
 on:
   schedule:
-    - cron: "28 * * * *"   # chaque heure, entre deux passages du suivi des records (meme cle)
+    - cron: "28,58 * * * *"   # deux fois par heure (GitHub saute parfois un passage), entre ceux du suivi des records (meme cle)
   workflow_dispatch:       # bouton "Run workflow" : refait tout, image comprise
 
 permissions:
