@@ -26,7 +26,8 @@ PREV = "https://api.open-meteo.com/v1/forecast"
 ENSEMBLE = "https://ensemble-api.open-meteo.com/v1/ensemble"
 FAMILLES = {"deterministes": ("Déterministes européens", ["ecmwf_ifs", "ecmwf_aifs025_single"]),
             "ensembles": ("Ensembles européens", list(ENSEMBLES))}
-PART_BIAIS, ECHEANCE_BIAIS = 0.5, 5   # on corrige la moitié du biais de chaque station, jusqu'à 5 jours
+# On corrige les trois quarts du biais de chaque station ; au-delà de 5 jours, avec le biais mesuré à 5 jours (test avril-décembre 2026)
+PART_BIAIS, ECHEANCE_BIAIS = 0.75, 5
 TOLERANCE = 0.15                      # écart admis entre le direct et les fichiers contrôlés
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
 SOCLE = json.load(open("donnees/socle.json", encoding="utf-8")) if os.path.exists("donnees/socle.json") else {}
@@ -210,7 +211,7 @@ def jours_prevus(M, F, biais, aujourdhui):
         for k in range(-3, HORIZON + 1):
             d = aujourdhui + k * JOUR
             N, X = fenetres(d)
-            B = biais.get(m, {}).get(str(max(k, 0)), {}) if k <= ECHEANCE_BIAIS else {}
+            B = biais.get(m, {}).get(str(min(max(k, 0), ECHEANCE_BIAIS)), {})
             v = {}
             for n in NOMS:
                 c, T, O = PART_BIAIS * B.get(n, 0.0), F[m].get(n, {}), M[n]
@@ -431,7 +432,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui):
           "- **Mesures :** données en direct de Météo-France, remplacées après environ deux jours par les fichiers quotidiens contrôlés. "
           f"Au-delà de {nb(TOLERANCE, 2)} °C d'écart entre les deux, une alerte s'affiche.",
           "- **Prévisions :** minimales et maximales tirées des températures horaires de chaque modèle dans les 30 stations, jusqu'à 10 jours (environ 7 pour ICON Global). "
-          "La moitié du biais des 30 derniers jours est corrigée dans chaque station, jusqu'à 5 jours d'échéance.",
+          "Les trois quarts du biais des 30 derniers jours sont corrigés dans chaque station ; au-delà de 5 jours, avec le biais mesuré à 5 jours.",
           "- **Normales :** calculées sur 1991-2020 avec les mêmes 30 stations.",
           f"- **Fourchette :** erreurs des prévisions du {date_fr(dt.date.fromisoformat(p[0]), True)} au {date_fr(dt.date.fromisoformat(p[1]), True)} jusqu'à 7 jours, "
           "prolongées jusqu'à 10 jours, puis variabilité naturelle. Elle est indicative.",
