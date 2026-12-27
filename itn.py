@@ -451,6 +451,26 @@ def image_annee(B, reperes):
     haut.set_yticks([])
     haut.set_xticks(milieux)
     haut.set_xticklabels("janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split())
+    # colonne finale : l'année entière, projetée en décembre puis mesurée
+    e = P["suite"][-1][1] if P else C[-1] if B["complet"] else None
+    if e is not None:
+        fond = fig.add_axes([.858, .56, .1, .245])
+        fond.set_xlim(0, .1 / .79 * (n + 3))
+        fond.set_ylim(haut.get_ylim())
+        c = fond.get_xlim()[1] / 2
+        fond.axhline(0, color="#999", lw=1.5, zorder=3)
+        fond.bar(c, e, width=30, color="#8f1d0a" if e > 0 else "#174a8c", zorder=2)
+        fond.annotate(nb(e, 1, True), (c, e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
+                      va="bottom" if e >= 0 else "top", fontsize=22, fontweight="bold", color=noir)
+        fond.set_yticks([])
+        fond.set_xticks([c])
+        fond.set_xticklabels([str(an)], fontsize=16, fontweight="bold", color=noir)
+        fond.tick_params(length=0, pad=7)
+        if P:
+            fond.annotate("projection", (.5, 0), xycoords="axes fraction", xytext=(0, -38), textcoords="offset points", ha="center",
+                          fontsize=14, color=gris, annotation_clip=False)
+        for z in fond.spines.values():
+            z.set_visible(False)
     haut.set_title("Écart de chaque mois à la normale (°C)", loc="left", fontsize=17, fontweight="bold", color=noir, pad=8)
     # écart depuis le 1er janvier
     bas.axhline(0, color="#999", lw=2, ls=(0, (5, 4)), zorder=1)
@@ -459,7 +479,7 @@ def image_annee(B, reperes):
     for rep, c in zip(reperes, teintes):
         pts = [(q(dt.date(an, d.month, d.day)), v) for d, v in zip(rep["jours"], rep["courbe"]) if (d.month, d.day) != (2, 29)]
         bas.plot(*zip(*pts), color=c, lw=2.4, zorder=2)
-        etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['courbe'][-1], 1, True)} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
+        etiquettes.append((rep["courbe"][-1], f"{rep['annee']} : {nb(rep['moyenne'])} °C", 15, c if len(reperes) > 1 else "#8a8a8a", "bold"))
         valeurs += rep["courbe"][10:]   # leurs tout premiers jours peuvent sortir du cadre
     if C:
         X = [q(d) for d in B["jours"]]
@@ -470,11 +490,10 @@ def image_annee(B, reperes):
         if P:
             bas.plot([x] + [q(d) for d, _ in P["suite"]], [y] + [v for _, v in P["suite"]], color=rouge, lw=3.4, zorder=5)
             x, y = q(P["suite"][-1][0]), P["suite"][-1][1]
-        # l'anomalie en grand ; la température de l'année juste dessous, en fin d'année
-        c = rouge if P else noir
-        etiquettes.append((y, f"{nb(y, 1, True)} °C", 27, c, "bold"))
-        if P or B["complet"]:
-            etiquettes.append((y - 1e-6, f"projection ({nb(P['centre'])} °C)" if P else f"soit {nb(B['moyenne'])} °C", 15, c, "bold"))
+        if P:
+            etiquettes.append((y, f"{nb(P['centre'])} °C", 27, rouge, "bold"))
+        else:
+            etiquettes.append((y, f"{nb(B['moyenne'])} °C" if B["complet"] else f"{nb(y, 1, True)} °C", 27, noir, "bold"))
         bas.plot(x, y, "o", ms=11, color=rouge if P else noir, mec="white", mew=2, zorder=6, clip_on=False)
     b0, b1 = min(-.4, min(valeurs)), max(2.0, max(valeurs))
     bas.set_ylim(b0 - .08 * (b1 - b0), b1 + .12 * (b1 - b0))
