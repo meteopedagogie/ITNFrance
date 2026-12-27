@@ -298,7 +298,11 @@ def bilan_annee(V, R, annee, aujourdhui):
     mois = {}
     for d in J:
         mois.setdefault(d.month, []).append(V[d] - normale(d))
-    B = {"annee": annee, "jours": J, "courbe": courbe, "mois": {m: (moyenne(e), len(e) == calendar.monthrange(annee, m)[1]) for m, e in mois.items()},
+    ecarts = {}
+    for m, e in mois.items():
+        fini = len(e) == calendar.monthrange(annee, m)[1]   # mois terminé : même calcul que dans le tableau
+        ecarts[m] = (round(moyenne([V[d] for d in J if d.month == m]), 2) - SOCLE["mensuelles"][m - 1] if fini else moyenne(e), fini)
+    B = {"annee": annee, "jours": J, "courbe": courbe, "mois": ecarts,
          "moyenne": moyenne([V[d] for d in J]) if J else None, "complet": bool(J) and J[-1] == fin and len(J) == fin.timetuple().tm_yday, "projection": None}
     n = fin.timetuple().tm_yday
     if not B["complet"] and R and aujourdhui.year == annee and aujourdhui.month == 12:
@@ -442,7 +446,7 @@ def image_annee(B, reperes):
     haut.set_ylim(min(bornes[0], -.25 * et if bornes[0] < 0 else -.05 * et) - .16 * et, max(bornes[1], .5 * et) + .16 * et)
     for m, (e, fini) in B["mois"].items():
         haut.bar(milieux[m - 1], e, width=21, color=rouge if e > 0 else bleu, alpha=1 if fini else .45, zorder=2)
-        haut.annotate(nb(round(e, 2), 1, True), (milieux[m - 1], e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
+        haut.annotate(nb(e, 1, True), (milieux[m - 1], e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
                       va="bottom" if e >= 0 else "top", fontsize=16, fontweight="bold", color=noir)
     haut.set_yticks([])
     haut.set_xticks(milieux)
