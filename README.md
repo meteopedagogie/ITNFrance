@@ -1,0 +1,127 @@
+# Indicateur thermique national : décembre 2026
+
+Température moyenne de la France, d'après 30 stations de Météo-France.
+
+Dernières mesures : **27 décembre 2026 à 21 h**, heure de Paris (9,0 °C en moyenne dans les 30 stations).
+
+| | Température moyenne | Écart à la normale |
+|---|---|---|
+| Mois jusqu'au 26 décembre (mesuré) | 7,71 °C | +1,3 °C |
+| Journée du 27 décembre (mesures, puis prévision) | 8,4 °C | +2,6 °C |
+| **Projection pour décembre 2026** | **7,9 °C** | **+1,8 °C** |
+| Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
+| Normale 1991-2020 de décembre | 6,1 °C | |
+
+![Indicateur thermique national](images/itn.png)
+
+*Image refaite une fois par jour ; chiffres actualisés chaque heure.*
+
+## Aujourd'hui, 27 décembre, jusqu'à présent
+
+| | Moyenne des stations | Station la plus basse | Station la plus haute |
+|---|---|---|---|
+| Température minimale | 5,2 °C | Bourg-Saint-Maurice, 0,1 °C | Brest, 8,8 °C |
+| Température maximale | 11,4 °C | Besançon, 7,3 °C | Perpignan, 16,4 °C |
+
+Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
+
+## Projection du mois par modèle
+
+| Modèle | Fin de mois |
+|---|---|
+| Européen IA (AIFS) | 7,90 °C |
+| Européen classique (IFS) | 7,84 °C |
+| ICON Global | 7,83 °C |
+| Ensemble IA (AIFS) | 7,82 °C |
+| Ensemble classique (IFS) | 7,79 °C |
+| **Projection retenue** | **7,86 °C** |
+
+## Prévision jour par jour
+
+| Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
+|---|---|---|---|---|---|---|---|
+| 27 décembre | 8,4 | 8,4 | 8,3 | 8,3 | 8,3 | **8,4** | 5,8 |
+| 28 décembre | 10,1 | 9,9 | 9,9 | 9,8 | 9,6 | **10,0** | 5,8 |
+| 29 décembre | 9,7 | 9,1 | 8,8 | 9,1 | 8,9 | **9,2** | 5,8 |
+| 30 décembre | 8,1 | 7,8 | 7,8 | 7,6 | 7,6 | **7,9** | 5,7 |
+| 31 décembre | 8,0 | 7,2 | 7,4 | 6,9 | 6,5 | **7,5** | 5,7 |
+| 1er janvier | 6,9 | 5,7 | 7,1 | 6,1 | 5,4 | **6,6** | 5,7 |
+| 2 janvier | 5,1 | 4,1 | 9,5 | 6,8 | 5,2 | **6,1** | 5,7 |
+| 3 janvier | 3,0 | 2,0 | 7,3 | 5,6 | 3,4 | **4,2** | 5,7 |
+| 4 janvier | 1,7 | 1,3 | – | 4,3 | 2,6 | **2,5** | 5,6 |
+| 5 janvier | 3,6 | 3,3 | – | 5,0 | 3,4 | **3,8** | 5,6 |
+| 6 janvier | 8,2 | 8,7 | – | 6,8 | 5,2 | **7,2** | 5,6 |
+
+Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
+
+## Quel modèle est le meilleur ? Décembre 2026
+
+Erreur moyenne sur l'indicateur quotidien, prévisions brutes, 25 jours. En gras, le meilleur.
+
+| Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Projection retenue |
+|---|---|---|---|---|---|---|
+| 1 jour avant | 0,39 °C | 0,43 °C | **0,26 °C** | 0,88 °C | 0,74 °C | 0,32 °C |
+| 2 jours avant | 0,47 °C | 0,47 °C | **0,31 °C** | 0,91 °C | 0,77 °C | 0,36 °C |
+| 3 jours avant | 0,53 °C | 0,47 °C | 0,34 °C | 0,83 °C | 0,68 °C | **0,33 °C** |
+| 4 jours avant | 0,59 °C | 0,56 °C | 0,41 °C | 0,81 °C | 0,71 °C | **0,40 °C** |
+| 5 jours avant | 0,69 °C | 0,65 °C | 0,63 °C | 0,98 °C | 0,95 °C | **0,53 °C** |
+| 6 jours avant | **0,89 °C** | 1,08 °C | 1,20 °C | 1,41 °C | 1,53 °C | 1,08 °C |
+| 7 jours avant | **1,05 °C** | 1,73 °C | – | 1,78 °C | 2,02 °C | 1,61 °C |
+
+## Déterministes ou ensembles ?
+
+Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision unique, ou la moyenne de 51 scénarios.
+
+| | Déterministes européens | Ensembles européens |
+|---|---|---|
+| **Projection pour décembre 2026** | 7,87 °C | 7,80 °C |
+| Erreur 1 jour avant | **0,37 °C** | 0,81 °C |
+| Erreur 2 jours avant | **0,41 °C** | 0,82 °C |
+| Erreur 3 jours avant | **0,42 °C** | 0,73 °C |
+| Erreur 4 jours avant | **0,53 °C** | 0,74 °C |
+| Erreur 5 jours avant | **0,58 °C** | 0,96 °C |
+| Erreur 6 jours avant | **0,92 °C** | 1,47 °C |
+| Erreur 7 jours avant | **1,35 °C** | 1,90 °C |
+
+De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour après jour.
+
+## Mois terminés
+
+| Mois | Indicateur | Normale | Écart |
+|---|---|---|---|
+| novembre 2026 | 9,57 °C | 9,0 °C | +0,6 °C |
+| octobre 2026 | 14,74 °C | 13,7 °C | +1,0 °C |
+| septembre 2026 | 20,60 °C | 17,6 °C | +3,1 °C |
+| août 2026 | 24,39 °C | 21,1 °C | +3,3 °C |
+| juillet 2026 | 24,85 °C | 21,1 °C | +3,8 °C |
+| juin 2026 | 22,75 °C | 18,9 °C | +3,8 °C |
+| mai 2026 | 17,38 °C | 15,4 °C | +2,0 °C |
+| avril 2026 | 14,06 °C | 11,7 °C | +2,3 °C |
+| mars 2026 | 9,99 °C | 9,1 °C | +0,9 °C |
+| février 2026 | 9,60 °C | 6,1 °C | +3,5 °C |
+| janvier 2026 | 5,76 °C | 5,5 °C | +0,3 °C |
+| décembre 2025 | 7,53 °C | 6,1 °C | +1,5 °C |
+
+## Méthode
+
+- **Indicateur :** dans chaque station, (température minimale + température maximale) / 2, puis moyenne simple des 30 stations. Une station sans donnée est compensée par son écart habituel au reste du pays.
+- **Mesures :** données en direct de Météo-France, remplacées après environ deux jours par les fichiers quotidiens contrôlés. Au-delà de 0,15 °C d'écart entre les deux, une alerte s'affiche.
+- **Prévisions :** minimales et maximales tirées des températures horaires de chaque modèle dans les 30 stations, jusqu'à 10 jours (environ 7 pour ICON Global). La moitié du biais des 30 derniers jours est corrigée dans chaque station, jusqu'à 5 jours d'échéance.
+- **Normales :** calculées sur 1991-2020 avec les mêmes 30 stations.
+- **Fourchette :** erreurs des prévisions du 1er avril 2026 au 24 décembre 2026 jusqu'à 7 jours, prolongées jusqu'à 10 jours, puis variabilité naturelle. Elle est indicative.
+- **Stations :** Agen, Bastia, Besançon, Bordeaux, Bourg-Saint-Maurice, Brest, Caen, Châteauroux, Clermont-Ferrand, Cognac, Dijon, Le Mans, Lille, Lyon, Marseille, Montélimar, Nancy, Nantes, Nevers, Nice, Nîmes, Orléans, Paris, Pau, Perpignan, Poitiers, Reims, Rennes, Strasbourg, Toulouse.
+- Ce calcul reproduit l'indicateur de Météo-France, mais n'est pas une publication officielle.
+
+## Fichiers
+
+- `donnees/journalier.csv` : indicateur de chaque jour depuis 2025
+- `donnees/horaires_AAAA.csv` : température moyenne des 30 stations, heure par heure
+- `donnees/previsions.csv` : prévisions archivées chaque jour
+- `donnees/projections.csv` : projection du mois, jour après jour
+- `donnees/scores.csv` : erreurs des modèles, mois par mois
+- `donnees/mensuel.csv` : mois terminés
+- `donnees/socle.json` : normales et marges d'erreur
+
+Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
+
+Réalisation : @MeteoPedagogie
