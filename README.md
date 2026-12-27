@@ -2,19 +2,29 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **27 décembre 2026 à 22 h**, heure de Paris (9,3 °C en moyenne dans les 30 stations).
+Dernières mesures : **27 décembre 2026 à 22 h**, heure de Paris (9,1 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
-| Mois jusqu'au 26 décembre (mesuré) | 7,71 °C | +1,3 °C |
-| Journée du 27 décembre (mesures, puis prévision) | 8,4 °C | +2,6 °C |
+| Mois jusqu'au 26 décembre (mesuré) | 7,71 °C | +1,6 °C |
+| Journée du 27 décembre (mesures, puis prévision) | 8,4 °C | +2,7 °C |
 | **Projection pour décembre 2026** | **7,9 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
 
 ![Indicateur thermique national](images/itn.png)
 
-*Image refaite une fois par jour ; chiffres actualisés chaque heure.*
+*Images refaites une fois par jour ; chiffres actualisés chaque heure.*
+
+## Année 2026
+
+| | |
+|---|---|
+| Écart à la normale depuis le 1er janvier (au 26 décembre) | **+2,17 °C** |
+| Température moyenne depuis le 1er janvier | 15,25 °C |
+| **Projection pour l'année 2026** | **15,16 °C** (± 0,01) |
+
+![Année 2026 en France](images/itn_annee_2026.png)
 
 ## Aujourd'hui, 27 décembre, jusqu'à présent
 
@@ -40,17 +50,17 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 27 décembre | 8,4 | 8,4 | 8,4 | 8,4 | 8,3 | **8,4** | 5,8 |
-| 28 décembre | 10,1 | 10,0 | 9,9 | 9,9 | 9,7 | **10,0** | 5,8 |
-| 29 décembre | 9,8 | 9,2 | 8,9 | 9,4 | 9,1 | **9,3** | 5,8 |
-| 30 décembre | 8,2 | 7,9 | 7,8 | 8,0 | 7,8 | **8,0** | 5,7 |
-| 31 décembre | 8,1 | 7,3 | 7,5 | 7,5 | 6,7 | **7,6** | 5,7 |
-| 1er janvier | 7,1 | 5,9 | 7,2 | 6,6 | 5,7 | **6,7** | 5,7 |
-| 2 janvier | 5,5 | 4,6 | 9,8 | 6,3 | 5,9 | **6,4** | 5,7 |
-| 3 janvier | 3,3 | 2,6 | 7,6 | 4,3 | 4,1 | **4,4** | 5,7 |
-| 4 janvier | 2,1 | 1,9 | – | 3,7 | 3,3 | **2,7** | 5,6 |
-| 5 janvier | 4,0 | 3,9 | – | 4,5 | 4,1 | **4,1** | 5,6 |
-| 6 janvier | 8,6 | 9,3 | – | 5,7 | 5,9 | **7,4** | 5,6 |
+| 27 décembre | 8,4 | 8,4 | 8,4 | 8,4 | 8,3 | **8,4** | 5,6 |
+| 28 décembre | 10,1 | 10,0 | 9,9 | 9,9 | 9,7 | **10,0** | 5,6 |
+| 29 décembre | 9,8 | 9,2 | 8,9 | 9,4 | 9,1 | **9,3** | 5,6 |
+| 30 décembre | 8,2 | 7,9 | 7,8 | 8,0 | 7,8 | **8,0** | 5,6 |
+| 31 décembre | 8,1 | 7,3 | 7,5 | 7,5 | 6,7 | **7,6** | 5,6 |
+| 1er janvier | 7,1 | 5,9 | 7,2 | 6,6 | 5,7 | **6,7** | 5,6 |
+| 2 janvier | 5,5 | 4,6 | 9,8 | 6,3 | 5,9 | **6,4** | 5,5 |
+| 3 janvier | 3,3 | 2,6 | 7,6 | 4,3 | 4,1 | **4,4** | 5,5 |
+| 4 janvier | 2,1 | 1,9 | – | 3,7 | 3,3 | **2,7** | 5,5 |
+| 5 janvier | 4,0 | 3,9 | – | 4,5 | 4,1 | **4,1** | 5,5 |
+| 6 janvier | 8,6 | 9,3 | – | 5,7 | 5,9 | **7,4** | 5,5 |
 
 Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
@@ -121,6 +131,8 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour
 - `donnees/scores.csv` : erreurs des modèles, mois par mois
 - `donnees/mensuel.csv` : mois terminés
 - `donnees/socle.json` : normales et marges d'erreur
+- `donnees/reperes.csv` : années repères, pour comparaison
+- `images/itn_annee_AAAA.png` : graphique de chaque année
 
 Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
 
