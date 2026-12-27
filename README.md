@@ -23,6 +23,7 @@ Dernières mesures : **27 décembre 2026 à 22 h**, heure de Paris (9,1 °C en m
 | Écart à la normale depuis le 1er janvier (au 26 décembre) | **+2,17 °C** |
 | Température moyenne depuis le 1er janvier | 15,25 °C |
 | **Projection pour l'année 2026** | **15,16 °C** (± 0,01) |
+| **Écart à la normale projeté pour l'année 2026** | **+2,18 °C** |
 
 ![Année 2026 en France](images/itn_annee_2026.png)
 
