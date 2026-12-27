@@ -1,21 +1,19 @@
 name: Suivi horaire ITN
 on:
   workflow_dispatch:
-permissions:
-  contents: write
 concurrency: test
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        m: [ecmwf_aifs025_single, ecmwf_ifs, icon_global, ecmwf_aifs025_ensemble_mean, ecmwf_ifs025_ensemble_mean]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python -u export.py
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add donnees/test.csv && git commit -qm "Donnees du test" && git push
+      - run: python -u export.py ${{ matrix.m }}
