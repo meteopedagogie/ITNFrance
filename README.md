@@ -2,12 +2,12 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **28 décembre 2026 à 3 h**, heure de Paris (9,1 °C en moyenne dans les 30 stations).
+Dernières mesures : **28 décembre 2026 à 4 h**, heure de Paris (9,2 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 26 décembre (mesuré) | 7,71 °C | +1,6 °C |
-| Journée du 28 décembre (mesures, puis prévision) | 9,9 °C | +4,2 °C |
+| Journée du 28 décembre (mesures, puis prévision) | 9,8 °C | +4,2 °C |
 | **Projection pour décembre 2026** | **7,9 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
@@ -31,7 +31,7 @@ Dernières mesures : **28 décembre 2026 à 3 h**, heure de Paris (9,1 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 8,1 °C | Bourg-Saint-Maurice, 1,5 °C | Perpignan, 13,0 °C |
+| Température minimale | 8,0 °C | Bourg-Saint-Maurice, 0,6 °C | Perpignan, 13,0 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -43,19 +43,19 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Européen classique (IFS) | 7,83 °C |
 | ICON Global | 7,86 °C |
 | Ensemble IA (AIFS) | 7,85 °C |
-| Ensemble classique (IFS) | 7,82 °C |
+| Ensemble classique (IFS) | 7,81 °C |
 | **Projection retenue** | **7,86 °C** |
 
 ## Prévision jour par jour
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 28 décembre | 9,9 | 9,9 | 9,9 | 9,7 | 9,6 | **9,9** | 5,6 |
-| 29 décembre | 9,8 | 9,0 | 9,1 | 9,4 | 9,1 | **9,3** | 5,6 |
+| 28 décembre | 9,9 | 9,8 | 9,8 | 9,7 | 9,6 | **9,8** | 5,6 |
+| 29 décembre | 9,8 | 9,0 | 9,1 | 9,4 | 9,0 | **9,3** | 5,6 |
 | 30 décembre | 8,3 | 7,8 | 8,1 | 8,0 | 7,9 | **8,1** | 5,6 |
-| 31 décembre | 7,7 | 7,1 | 7,6 | 7,3 | 6,9 | **7,5** | 5,6 |
-| 1er janvier | 7,1 | 6,3 | 7,2 | 6,6 | 5,6 | **6,9** | 5,6 |
-| 2 janvier | 5,7 | 5,2 | 9,8 | 6,2 | 5,9 | **6,9** | 5,5 |
+| 31 décembre | 7,7 | 7,1 | 7,6 | 7,3 | 6,8 | **7,5** | 5,6 |
+| 1er janvier | 7,1 | 6,3 | 7,2 | 6,6 | 5,7 | **6,9** | 5,6 |
+| 2 janvier | 5,7 | 5,2 | 9,8 | 6,2 | 5,6 | **6,9** | 5,5 |
 | 3 janvier | 3,4 | 2,6 | 7,6 | 4,1 | 3,9 | **4,3** | 5,5 |
 | 4 janvier | 1,8 | 1,9 | – | 3,6 | 3,2 | **2,6** | 5,5 |
 | 5 janvier | 1,9 | 3,9 | – | 4,8 | 4,2 | **3,7** | 5,5 |
