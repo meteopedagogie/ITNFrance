@@ -2,12 +2,12 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **28 décembre 2026 à 15 h**, heure de Paris (12,0 °C en moyenne dans les 30 stations).
+Dernières mesures : **28 décembre 2026 à 16 h**, heure de Paris (11,5 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 27 décembre (mesuré) | 7,74 °C | +1,6 °C |
-| Journée du 28 décembre (mesures, puis prévision) | 10,1 °C | +4,4 °C |
+| Journée du 28 décembre (mesures, puis prévision) | 10,1 °C | +4,5 °C |
 | **Projection pour décembre 2026** | **7,9 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
@@ -23,7 +23,7 @@ Dernières mesures : **28 décembre 2026 à 15 h**, heure de Paris (12,0 °C en 
 | Écart à la normale depuis le 1er janvier (au 27 décembre) | **+2,17 °C** |
 | Température moyenne depuis le 1er janvier | 15,23 °C |
 | **Projection pour l'année 2026** | **15,16 °C** (± 0,00) |
-| **Écart à la normale projeté pour l'année 2026** | **+2,18 °C** |
+| **Écart à la normale projeté pour l'année 2026** | **+2,19 °C** |
 
 ![Année 2026 en France](images/itn_annee_2026.png)
 
@@ -32,7 +32,7 @@ Dernières mesures : **28 décembre 2026 à 15 h**, heure de Paris (12,0 °C en 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
 | Température minimale | 7,6 °C | Bourg-Saint-Maurice, −0,8 °C | Perpignan, 13,0 °C |
-| Température maximale | 12,5 °C | Besançon, 8,7 °C | Perpignan, 17,0 °C |
+| Température maximale | 12,6 °C | Besançon, 8,7 °C | Perpignan, 17,0 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -44,20 +44,20 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Européen classique (IFS) | 7,85 °C |
 | ICON Global | 7,86 °C |
 | Ensemble IA (AIFS) | 7,86 °C |
-| Ensemble classique (IFS) | 7,83 °C |
+| Ensemble classique (IFS) | 7,84 °C |
 | **Projection retenue** | **7,87 °C** |
 
 ## Prévision jour par jour
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 28 décembre | 10,1 | 10,0 | 10,0 | 10,1 | 10,0 | **10,1** | 5,6 |
-| 29 décembre | 9,7 | 9,2 | 9,0 | 9,3 | 9,0 | **9,3** | 5,6 |
-| 30 décembre | 8,2 | 7,9 | 7,9 | 8,0 | 7,8 | **8,0** | 5,6 |
-| 31 décembre | 7,9 | 7,2 | 7,7 | 7,4 | 6,9 | **7,6** | 5,6 |
-| 1er janvier | 7,3 | 6,7 | 7,9 | 6,9 | 6,0 | **7,3** | 5,6 |
-| 2 janvier | 6,0 | 5,8 | 10,5 | 6,4 | 6,2 | **7,4** | 5,5 |
-| 3 janvier | 3,7 | 3,1 | 7,5 | 4,1 | 3,8 | **4,5** | 5,5 |
+| 28 décembre | 10,1 | 10,0 | 10,1 | 10,1 | 10,1 | **10,1** | 5,6 |
+| 29 décembre | 9,7 | 9,2 | 9,0 | 9,3 | 9,1 | **9,3** | 5,6 |
+| 30 décembre | 8,2 | 7,9 | 7,9 | 8,0 | 7,9 | **8,0** | 5,6 |
+| 31 décembre | 7,9 | 7,2 | 7,7 | 7,4 | 7,0 | **7,6** | 5,6 |
+| 1er janvier | 7,3 | 6,7 | 7,9 | 6,9 | 6,1 | **7,3** | 5,6 |
+| 2 janvier | 6,0 | 5,8 | 10,5 | 6,4 | 6,3 | **7,4** | 5,5 |
+| 3 janvier | 3,7 | 3,1 | 7,5 | 4,1 | 3,9 | **4,5** | 5,5 |
 | 4 janvier | 5,2 | 3,3 | – | 3,4 | 3,9 | **4,0** | 5,5 |
 | 5 janvier | 8,3 | 6,5 | – | 5,1 | 6,0 | **6,5** | 5,5 |
 | 6 janvier | 10,1 | 10,2 | – | 6,5 | 7,0 | **8,4** | 5,5 |
