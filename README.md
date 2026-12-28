@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **28 décembre 2026 à 21 h**, heure de Paris (9,2 °C en moyenne dans les 30 stations).
+Dernières mesures : **28 décembre 2026 à 22 h**, heure de Paris (9,0 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -41,7 +41,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Modèle | Fin de mois |
 |---|---|
 | Européen IA (AIFS) | 7,88 °C |
-| Européen classique (IFS) | 7,85 °C |
+| Européen classique (IFS) | 7,84 °C |
 | ICON Global | 7,86 °C |
 | Ensemble IA (AIFS) | 7,86 °C |
 | Ensemble classique (IFS) | 7,83 °C |
@@ -85,7 +85,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,86 °C | 7,85 °C |
+| **Projection pour décembre 2026** | 7,86 °C | 7,84 °C |
 | Erreur 1 jour avant | **0,36 °C** | 0,78 °C |
 | Erreur 2 jours avant | **0,41 °C** | 0,79 °C |
 | Erreur 3 jours avant | **0,41 °C** | 0,71 °C |
