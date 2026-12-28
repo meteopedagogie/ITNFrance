@@ -137,4 +137,4 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour
 
 Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
 
-Réalisation : @MeteoPedagogie
+Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>

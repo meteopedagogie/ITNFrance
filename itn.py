@@ -326,6 +326,7 @@ def image(V, J, R, aujourdhui):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib import font_manager as fm
+    from signature import signer
     for p in ("Regular", "Bold"):
         fm.fontManager.addfont(f"polices/Inter-{p}.otf")
     plt.rcParams["font.family"] = "Inter"
@@ -397,7 +398,7 @@ def image(V, J, R, aujourdhui):
     fig.text(.03, .892, "Température moyenne de la France, 30 stations. " + (f"Mesures jusqu'au {date_fr(obs[-1])}, puis projection" if obs
              else f"Projection au {date_fr(aujourdhui)}"), fontsize=16.5, color=gris)
     fig.text(.97, .06, "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
-    fig.text(.97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
+    signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig("images/itn.png")
     plt.close(fig)
 
@@ -427,6 +428,7 @@ def image_annee(B, reperes):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib import font_manager as fm
+    from signature import signer
     for p in ("Regular", "Bold"):
         fm.fontManager.addfont(f"polices/Inter-{p}.otf")
     plt.rcParams["font.family"] = "Inter"
@@ -533,7 +535,7 @@ def image_annee(B, reperes):
     fig.text(.03, .892, sous, fontsize=16.5, color=gris)
     source = "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo" if P else "Source : Météo-France"
     fig.text(.97, .06, source, ha="right", fontsize=15, fontweight="bold", color=noir)
-    fig.text(.97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
+    signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig(f"images/itn_annee_{an}.png")
     plt.close(fig)
 
@@ -655,7 +657,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
           "- `donnees/socle.json` : normales et marges d'erreur",
           "- `donnees/reperes.csv` : années repères, pour comparaison", "- `images/itn_annee_AAAA.png` : graphique de chaque année", "",
           "Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
-          "Réalisation : @MeteoPedagogie"]
+          "Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>"]
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
 
