@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **28 décembre 2026 à 16 h**, heure de Paris (11,5 °C en moyenne dans les 30 stations).
+Dernières mesures : **28 décembre 2026 à 17 h**, heure de Paris (10,9 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
