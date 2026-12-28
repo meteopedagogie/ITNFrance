@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **28 décembre 2026 à 22 h**, heure de Paris (9,0 °C en moyenne dans les 30 stations).
+Dernières mesures : **28 décembre 2026 à 23 h**, heure de Paris (8,8 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -42,8 +42,8 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 |---|---|
 | Européen IA (AIFS) | 7,88 °C |
 | Européen classique (IFS) | 7,84 °C |
-| ICON Global | 7,86 °C |
-| Ensemble IA (AIFS) | 7,86 °C |
+| ICON Global | 7,87 °C |
+| Ensemble IA (AIFS) | 7,85 °C |
 | Ensemble classique (IFS) | 7,83 °C |
 | **Projection retenue** | **7,86 °C** |
 
@@ -52,11 +52,11 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
 | 28 décembre | 10,1 | 10,1 | 10,1 | 10,1 | 10,1 | **10,1** | 5,6 |
-| 29 décembre | 9,5 | 9,1 | 9,0 | 9,2 | 9,0 | **9,2** | 5,6 |
-| 30 décembre | 8,2 | 8,0 | 7,9 | 8,1 | 7,9 | **8,0** | 5,6 |
+| 29 décembre | 9,4 | 9,1 | 9,1 | 9,1 | 9,0 | **9,2** | 5,6 |
+| 30 décembre | 8,2 | 8,0 | 8,1 | 8,1 | 7,9 | **8,1** | 5,6 |
 | 31 décembre | 7,7 | 7,1 | 7,8 | 7,3 | 7,0 | **7,5** | 5,6 |
-| 1er janvier | 7,4 | 6,7 | 8,1 | 7,0 | 6,1 | **7,4** | 5,6 |
-| 2 janvier | 6,3 | 6,5 | 11,1 | 6,8 | 6,3 | **8,0** | 5,5 |
+| 1er janvier | 7,4 | 6,7 | 7,6 | 7,0 | 6,1 | **7,3** | 5,6 |
+| 2 janvier | 6,3 | 6,5 | 8,3 | 6,8 | 6,3 | **7,0** | 5,5 |
 | 3 janvier | 3,6 | 3,6 | 6,2 | 4,1 | 3,9 | **4,3** | 5,5 |
 | 4 janvier | 4,8 | 3,5 | 4,8 | 3,4 | 3,9 | **4,1** | 5,5 |
 | 5 janvier | 7,8 | 5,2 | – | 5,4 | 6,0 | **6,1** | 5,5 |
