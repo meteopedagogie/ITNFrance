@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **29 décembre 2026 à 19 h**, heure de Paris (9,0 °C en moyenne dans les 30 stations).
+Dernières mesures : **29 décembre 2026 à 20 h**, heure de Paris (8,6 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -42,7 +42,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 |---|---|
 | Européen IA (AIFS) | 7,86 °C |
 | Européen classique (IFS) | 7,85 °C |
-| ICON Global | 7,87 °C |
+| ICON Global | 7,86 °C |
 | Ensemble IA (AIFS) | 7,85 °C |
 | Ensemble classique (IFS) | 7,84 °C |
 | **Projection retenue** | **7,86 °C** |
@@ -52,16 +52,16 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
 | 29 décembre | 9,2 | 9,2 | 9,2 | 9,2 | 9,2 | **9,2** | 5,6 |
-| 30 décembre | 8,1 | 7,9 | 8,0 | 8,0 | 7,9 | **8,0** | 5,6 |
-| 31 décembre | 7,4 | 7,2 | 7,8 | 7,3 | 6,9 | **7,5** | 5,6 |
-| 1er janvier | 7,9 | 6,8 | 7,7 | 7,2 | 6,2 | **7,5** | 5,6 |
-| 2 janvier | 7,7 | 6,1 | 8,4 | 7,3 | 6,6 | **7,4** | 5,5 |
-| 3 janvier | 4,5 | 3,7 | 5,4 | 4,7 | 4,2 | **4,5** | 5,5 |
-| 4 janvier | 4,3 | 4,3 | 5,6 | 4,0 | 3,2 | **4,3** | 5,5 |
-| 5 janvier | 7,4 | 6,4 | – | 6,4 | 5,3 | **6,4** | 5,5 |
-| 6 janvier | 9,9 | 5,3 | – | 8,1 | 6,7 | **7,5** | 5,5 |
-| 7 janvier | 12,0 | 3,9 | – | 8,9 | 7,2 | **8,0** | 5,5 |
-| 8 janvier | 11,9 | 1,8 | – | 8,2 | 7,3 | **7,3** | 5,5 |
+| 30 décembre | 8,0 | 8,0 | 7,8 | 7,9 | 7,9 | **7,9** | 5,6 |
+| 31 décembre | 7,4 | 7,1 | 7,8 | 7,3 | 6,9 | **7,4** | 5,6 |
+| 1er janvier | 7,9 | 6,9 | 7,5 | 7,2 | 6,2 | **7,4** | 5,6 |
+| 2 janvier | 7,7 | 6,6 | 6,5 | 7,3 | 6,6 | **6,9** | 5,5 |
+| 3 janvier | 4,5 | 4,2 | 4,9 | 4,7 | 4,2 | **4,6** | 5,5 |
+| 4 janvier | 4,3 | 4,8 | 4,6 | 4,0 | 3,2 | **4,2** | 5,5 |
+| 5 janvier | 7,4 | 8,0 | 6,2 | 6,4 | 5,3 | **6,7** | 5,5 |
+| 6 janvier | 9,9 | 9,2 | – | 8,1 | 6,7 | **8,5** | 5,5 |
+| 7 janvier | 12,0 | 11,3 | – | 8,9 | 7,2 | **9,8** | 5,5 |
+| 8 janvier | 11,9 | 8,8 | – | 8,2 | 7,3 | **9,0** | 5,5 |
 
 Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
@@ -85,7 +85,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,86 °C | 7,85 °C |
+| **Projection pour décembre 2026** | 7,85 °C | 7,85 °C |
 | Erreur 1 jour avant | **0,35 °C** | 0,78 °C |
 | Erreur 2 jours avant | **0,40 °C** | 0,79 °C |
 | Erreur 3 jours avant | **0,43 °C** | 0,72 °C |
