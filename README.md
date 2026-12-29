@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **29 décembre 2026 à 10 h**, heure de Paris (8,4 °C en moyenne dans les 30 stations).
+Dernières mesures : **29 décembre 2026 à 11 h**, heure de Paris (9,5 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -32,7 +32,7 @@ Dernières mesures : **29 décembre 2026 à 10 h**, heure de Paris (8,4 °C en m
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
 | Température minimale | 6,8 °C | Bourg-Saint-Maurice, −2,6 °C | Perpignan, 12,5 °C |
-| Température maximale | 8,5 °C | Bourg-Saint-Maurice, −1,9 °C | Perpignan, 12,9 °C |
+| Température maximale | 9,6 °C | Bourg-Saint-Maurice, 2,5 °C | Nîmes, 13,0 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -51,7 +51,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 29 décembre | 8,9 | 8,9 | 8,8 | 8,6 | 8,8 | **8,9** | 5,6 |
+| 29 décembre | 8,9 | 9,0 | 8,9 | 8,7 | 8,9 | **8,9** | 5,6 |
 | 30 décembre | 8,1 | 8,0 | 7,9 | 7,9 | 8,0 | **8,0** | 5,6 |
 | 31 décembre | 7,5 | 7,2 | 7,8 | 7,3 | 6,9 | **7,5** | 5,6 |
 | 1er janvier | 7,6 | 6,5 | 8,1 | 7,1 | 6,0 | **7,4** | 5,6 |
