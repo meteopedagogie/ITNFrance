@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **29 décembre 2026 à 9 h**, heure de Paris (7,5 °C en moyenne dans les 30 stations).
+Dernières mesures : **29 décembre 2026 à 10 h**, heure de Paris (8,4 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -32,7 +32,7 @@ Dernières mesures : **29 décembre 2026 à 9 h**, heure de Paris (7,5 °C en mo
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
 | Température minimale | 6,8 °C | Bourg-Saint-Maurice, −2,6 °C | Perpignan, 12,5 °C |
-| Température maximale | 8,1 °C | Bourg-Saint-Maurice, −1,9 °C | Perpignan, 12,9 °C |
+| Température maximale | 8,5 °C | Bourg-Saint-Maurice, −1,9 °C | Perpignan, 12,9 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -42,7 +42,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 |---|---|
 | Européen IA (AIFS) | 7,86 °C |
 | Européen classique (IFS) | 7,84 °C |
-| ICON Global | 7,85 °C |
+| ICON Global | 7,86 °C |
 | Ensemble IA (AIFS) | 7,83 °C |
 | Ensemble classique (IFS) | 7,83 °C |
 | **Projection retenue** | **7,85 °C** |
@@ -51,14 +51,14 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 29 décembre | 8,9 | 8,9 | 8,7 | 8,6 | 8,8 | **8,9** | 5,6 |
+| 29 décembre | 8,9 | 8,9 | 8,8 | 8,6 | 8,8 | **8,9** | 5,6 |
 | 30 décembre | 8,1 | 8,0 | 7,9 | 7,9 | 8,0 | **8,0** | 5,6 |
 | 31 décembre | 7,5 | 7,2 | 7,8 | 7,3 | 6,9 | **7,5** | 5,6 |
 | 1er janvier | 7,6 | 6,5 | 8,1 | 7,1 | 6,0 | **7,4** | 5,6 |
 | 2 janvier | 7,0 | 6,3 | 9,4 | 7,2 | 7,4 | **7,6** | 5,5 |
 | 3 janvier | 4,3 | 4,3 | 5,3 | 4,6 | 4,9 | **4,6** | 5,5 |
-| 4 janvier | 4,3 | 4,3 | 5,5 | 3,9 | 3,7 | **4,3** | 5,5 |
-| 5 janvier | 7,6 | 6,4 | – | 6,1 | 6,3 | **6,6** | 5,5 |
+| 4 janvier | 4,3 | 4,3 | 5,6 | 3,9 | 3,7 | **4,4** | 5,5 |
+| 5 janvier | 7,6 | 6,4 | – | 6,1 | 6,4 | **6,6** | 5,5 |
 | 6 janvier | 9,8 | 5,3 | – | 8,2 | 7,1 | **7,6** | 5,5 |
 | 7 janvier | 8,3 | 3,9 | – | 8,9 | 7,2 | **7,1** | 5,5 |
 | 8 janvier | 5,5 | 1,8 | – | 8,0 | 7,4 | **5,7** | 5,5 |
@@ -67,17 +67,17 @@ Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7
 
 ## Quel modèle est le meilleur ? Décembre 2026
 
-Erreur moyenne sur l'indicateur quotidien, prévisions brutes, 26 jours. En gras, le meilleur.
+Erreur moyenne sur l'indicateur quotidien, prévisions brutes, 27 jours. En gras, le meilleur.
 
 | Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Projection retenue |
 |---|---|---|---|---|---|---|
-| 1 jour avant | 0,38 °C | 0,42 °C | **0,28 °C** | 0,85 °C | 0,71 °C | 0,32 °C |
-| 2 jours avant | 0,47 °C | 0,47 °C | **0,33 °C** | 0,88 °C | 0,74 °C | 0,36 °C |
-| 3 jours avant | 0,52 °C | 0,45 °C | 0,34 °C | 0,80 °C | 0,66 °C | **0,33 °C** |
-| 4 jours avant | 0,57 °C | 0,55 °C | 0,43 °C | 0,82 °C | 0,70 °C | **0,40 °C** |
-| 5 jours avant | 0,69 °C | 0,63 °C | 0,66 °C | 0,98 °C | 0,92 °C | **0,52 °C** |
-| 6 jours avant | **0,86 °C** | 1,06 °C | 1,17 °C | 1,38 °C | 1,48 °C | 1,05 °C |
-| 7 jours avant | **1,09 °C** | 1,67 °C | – | 1,83 °C | 2,01 °C | 1,62 °C |
+| 1 jour avant | 0,37 °C | 0,42 °C | **0,28 °C** | 0,84 °C | 0,72 °C | 0,31 °C |
+| 2 jours avant | 0,46 °C | 0,47 °C | **0,33 °C** | 0,86 °C | 0,75 °C | 0,36 °C |
+| 3 jours avant | 0,50 °C | 0,49 °C | 0,37 °C | 0,80 °C | 0,69 °C | **0,35 °C** |
+| 4 jours avant | 0,55 °C | 0,58 °C | 0,47 °C | 0,83 °C | 0,72 °C | **0,42 °C** |
+| 5 jours avant | 0,67 °C | 0,67 °C | 0,68 °C | 0,99 °C | 0,94 °C | **0,53 °C** |
+| 6 jours avant | **0,86 °C** | 1,09 °C | 1,17 °C | 1,38 °C | 1,49 °C | 1,06 °C |
+| 7 jours avant | **1,11 °C** | 1,65 °C | – | 1,81 °C | 1,99 °C | 1,61 °C |
 
 ## Déterministes ou ensembles ?
 
@@ -86,13 +86,13 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
 | **Projection pour décembre 2026** | 7,85 °C | 7,83 °C |
-| Erreur 1 jour avant | **0,36 °C** | 0,78 °C |
-| Erreur 2 jours avant | **0,41 °C** | 0,79 °C |
-| Erreur 3 jours avant | **0,41 °C** | 0,71 °C |
-| Erreur 4 jours avant | **0,51 °C** | 0,75 °C |
-| Erreur 5 jours avant | **0,57 °C** | 0,95 °C |
-| Erreur 6 jours avant | **0,90 °C** | 1,43 °C |
-| Erreur 7 jours avant | **1,34 °C** | 1,92 °C |
+| Erreur 1 jour avant | **0,35 °C** | 0,78 °C |
+| Erreur 2 jours avant | **0,40 °C** | 0,79 °C |
+| Erreur 3 jours avant | **0,43 °C** | 0,72 °C |
+| Erreur 4 jours avant | **0,51 °C** | 0,76 °C |
+| Erreur 5 jours avant | **0,57 °C** | 0,96 °C |
+| Erreur 6 jours avant | **0,92 °C** | 1,44 °C |
+| Erreur 7 jours avant | **1,34 °C** | 1,90 °C |
 
 De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour après jour.
 
