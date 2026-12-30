@@ -2,13 +2,13 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **30 décembre 2026 à 8 h**, heure de Paris (6,1 °C en moyenne dans les 30 stations).
+Dernières mesures : **30 décembre 2026 à 9 h**, heure de Paris (6,3 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 29 décembre (mesuré) | 7,87 °C | +1,8 °C |
-| Journée du 30 décembre (mesures, puis prévision) | 7,6 °C | +2,1 °C |
-| **Projection pour décembre 2026** | **7,8 °C** | **+1,8 °C** |
+| Journée du 30 décembre (mesures, puis prévision) | 7,7 °C | +2,1 °C |
+| **Projection pour décembre 2026** | **7,9 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
 
@@ -31,8 +31,8 @@ Dernières mesures : **30 décembre 2026 à 8 h**, heure de Paris (6,1 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,6 °C | Bourg-Saint-Maurice, −3,1 °C | Brest, 10,0 °C |
-| Température maximale | 6,4 °C | Bourg-Saint-Maurice, −1,1 °C | Rennes, 11,2 °C |
+| Température minimale | 5,5 °C | Bourg-Saint-Maurice, −3,1 °C | Nantes, 10,0 °C |
+| Température maximale | 6,6 °C | Bourg-Saint-Maurice, −1,1 °C | Rennes, 11,2 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -42,8 +42,8 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 |---|---|
 | Européen IA (AIFS) | 7,84 °C |
 | Européen classique (IFS) | 7,84 °C |
-| ICON Global | 7,86 °C |
-| Ensemble IA (AIFS) | 7,83 °C |
+| ICON Global | 7,87 °C |
+| Ensemble IA (AIFS) | 7,84 °C |
 | Ensemble classique (IFS) | 7,83 °C |
 | **Projection retenue** | **7,85 °C** |
 
@@ -51,17 +51,17 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 30 décembre | 7,5 | 7,8 | 7,6 | 7,4 | 7,6 | **7,6** | 5,6 |
-| 31 décembre | 7,4 | 7,1 | 7,7 | 7,2 | 6,9 | **7,4** | 5,6 |
-| 1er janvier | 7,8 | 7,0 | 7,8 | 7,4 | 6,5 | **7,5** | 5,6 |
-| 2 janvier | 6,7 | 6,4 | 8,4 | 7,2 | 6,5 | **7,2** | 5,5 |
-| 3 janvier | 4,2 | 4,0 | 5,1 | 4,5 | 4,0 | **4,4** | 5,5 |
-| 4 janvier | 3,8 | 4,2 | 4,6 | 4,3 | 3,4 | **4,2** | 5,5 |
-| 5 janvier | 6,9 | 6,4 | 6,2 | 6,8 | 4,7 | **6,2** | 5,5 |
-| 6 janvier | 9,7 | 8,7 | – | 8,8 | 6,0 | **8,3** | 5,5 |
-| 7 janvier | 9,5 | 8,0 | – | 9,0 | 7,2 | **8,4** | 5,5 |
-| 8 janvier | 9,5 | 7,0 | – | 8,6 | 7,8 | **8,2** | 5,5 |
-| 9 janvier | 10,1 | 8,3 | – | 7,6 | 7,7 | **8,4** | 5,5 |
+| 30 décembre | 7,5 | 7,8 | 7,7 | 7,4 | 7,6 | **7,7** | 5,6 |
+| 31 décembre | 7,4 | 7,1 | 7,9 | 7,3 | 6,9 | **7,5** | 5,6 |
+| 1er janvier | 7,8 | 7,0 | 8,0 | 7,3 | 6,5 | **7,6** | 5,6 |
+| 2 janvier | 6,7 | 6,4 | 7,5 | 6,7 | 6,5 | **6,9** | 5,5 |
+| 3 janvier | 4,2 | 4,0 | 4,8 | 4,2 | 4,0 | **4,3** | 5,5 |
+| 4 janvier | 3,8 | 4,2 | 5,7 | 4,3 | 3,4 | **4,6** | 5,5 |
+| 5 janvier | 6,9 | 6,4 | 7,5 | 6,8 | 4,7 | **6,5** | 5,5 |
+| 6 janvier | 9,7 | 8,7 | – | 9,0 | 6,0 | **8,3** | 5,5 |
+| 7 janvier | 9,5 | 8,0 | – | 9,3 | 7,2 | **8,5** | 5,5 |
+| 8 janvier | 9,5 | 7,0 | – | 8,4 | 7,8 | **8,2** | 5,5 |
+| 9 janvier | 10,1 | 8,3 | – | 7,3 | 7,7 | **8,3** | 5,5 |
 
 Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
