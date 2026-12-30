@@ -2,12 +2,12 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **30 décembre 2026 à 4 h**, heure de Paris (6,5 °C en moyenne dans les 30 stations).
+Dernières mesures : **30 décembre 2026 à 5 h**, heure de Paris (6,4 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 28 décembre (mesuré) | 7,82 °C | +1,7 °C |
-| Journée du 30 décembre (mesures, puis prévision) | 7,7 °C | +2,1 °C |
+| Journée du 30 décembre (mesures, puis prévision) | 7,6 °C | +2,1 °C |
 | **Projection pour décembre 2026** | **7,8 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
@@ -31,7 +31,7 @@ Dernières mesures : **30 décembre 2026 à 4 h**, heure de Paris (6,5 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 6,1 °C | Bourg-Saint-Maurice, −3,1 °C | Brest, 10,4 °C |
+| Température minimale | 5,9 °C | Bourg-Saint-Maurice, −3,1 °C | Brest, 10,4 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -50,7 +50,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 30 décembre | 7,6 | 7,7 | 7,7 | 7,4 | 7,7 | **7,7** | 5,6 |
+| 30 décembre | 7,6 | 7,7 | 7,7 | 7,4 | 7,6 | **7,6** | 5,6 |
 | 31 décembre | 7,4 | 7,1 | 7,7 | 7,2 | 6,9 | **7,4** | 5,6 |
 | 1er janvier | 8,1 | 6,9 | 7,8 | 7,4 | 6,5 | **7,6** | 5,6 |
 | 2 janvier | 7,4 | 6,3 | 8,4 | 7,2 | 6,5 | **7,3** | 5,5 |
