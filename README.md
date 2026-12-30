@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **30 décembre 2026 à 6 h**, heure de Paris (6,4 °C en moyenne dans les 30 stations).
+Dernières mesures : **30 décembre 2026 à 7 h**, heure de Paris (6,2 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -31,7 +31,7 @@ Dernières mesures : **30 décembre 2026 à 6 h**, heure de Paris (6,4 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,8 °C | Bourg-Saint-Maurice, −3,1 °C | Brest, 10,4 °C |
+| Température minimale | 5,7 °C | Bourg-Saint-Maurice, −3,1 °C | Brest, 10,2 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -39,7 +39,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Modèle | Fin de mois |
 |---|---|
-| Européen IA (AIFS) | 7,84 °C |
+| Européen IA (AIFS) | 7,85 °C |
 | Européen classique (IFS) | 7,84 °C |
 | ICON Global | 7,86 °C |
 | Ensemble IA (AIFS) | 7,83 °C |
