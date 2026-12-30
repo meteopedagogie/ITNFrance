@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **30 décembre 2026 à 10 h**, heure de Paris (7,1 °C en moyenne dans les 30 stations).
+Dernières mesures : **30 décembre 2026 à 11 h**, heure de Paris (8,0 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -31,8 +31,8 @@ Dernières mesures : **30 décembre 2026 à 10 h**, heure de Paris (7,1 °C en m
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,5 °C | Bourg-Saint-Maurice, −3,1 °C | Nantes, 10,0 °C |
-| Température maximale | 7,3 °C | Clermont-Ferrand, 1,0 °C | Rennes, 11,2 °C |
+| Température minimale | 5,4 °C | Bourg-Saint-Maurice, −3,1 °C | Nantes, 10,0 °C |
+| Température maximale | 8,1 °C | Bourg-Saint-Maurice, 3,0 °C | Nice, 12,1 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -51,7 +51,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 30 décembre | 7,5 | 7,8 | 7,7 | 7,4 | 7,6 | **7,7** | 5,6 |
+| 30 décembre | 7,5 | 7,8 | 7,8 | 7,4 | 7,6 | **7,7** | 5,6 |
 | 31 décembre | 7,4 | 7,1 | 7,9 | 7,3 | 7,0 | **7,5** | 5,6 |
 | 1er janvier | 7,8 | 7,0 | 8,0 | 7,3 | 6,5 | **7,6** | 5,6 |
 | 2 janvier | 6,8 | 6,5 | 7,6 | 6,7 | 6,6 | **6,9** | 5,5 |
