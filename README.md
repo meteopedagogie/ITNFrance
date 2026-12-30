@@ -2,13 +2,13 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **30 décembre 2026 à 17 h**, heure de Paris (9,1 °C en moyenne dans les 30 stations).
+Dernières mesures : **30 décembre 2026 à 18 h**, heure de Paris (8,8 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 29 décembre (mesuré) | 7,87 °C | +1,8 °C |
-| Journée du 30 décembre (mesures, puis prévision) | 7,8 °C | +2,2 °C |
-| **Projection pour décembre 2026** | **7,9 °C** | **+1,8 °C** |
+| Journée du 30 décembre (mesures, puis prévision) | 7,7 °C | +2,2 °C |
+| **Projection pour décembre 2026** | **7,8 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
 
@@ -31,7 +31,7 @@ Dernières mesures : **30 décembre 2026 à 17 h**, heure de Paris (9,1 °C en m
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,3 °C | Bourg-Saint-Maurice, −3,1 °C | Nantes, 10,0 °C |
+| Température minimale | 5,2 °C | Bourg-Saint-Maurice, −3,1 °C | Nantes, 9,9 °C |
 | Température maximale | 10,2 °C | Clermont-Ferrand, 5,9 °C | Bastia, 15,6 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
@@ -51,7 +51,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 30 décembre | 7,8 | 7,7 | 7,8 | 7,7 | 7,7 | **7,8** | 5,6 |
+| 30 décembre | 7,8 | 7,7 | 7,8 | 7,7 | 7,7 | **7,7** | 5,6 |
 | 31 décembre | 7,5 | 7,0 | 7,6 | 7,2 | 7,0 | **7,4** | 5,6 |
 | 1er janvier | 7,7 | 6,9 | 8,0 | 7,3 | 6,7 | **7,5** | 5,6 |
 | 2 janvier | 6,7 | 6,5 | 7,2 | 6,8 | 6,3 | **6,8** | 5,5 |
