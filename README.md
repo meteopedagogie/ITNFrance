@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 15 h**, heure de Paris (8,6 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 16 h**, heure de Paris (8,3 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -37,8 +37,8 @@ Dernières mesures : **31 décembre 2026 à 15 h**, heure de Paris (8,6 °C en m
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,1 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
-| Température maximale | 9,5 °C | Bourg-Saint-Maurice, 2,2 °C | Nice, 15,9 °C |
+| Température minimale | 5,0 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
+| Température maximale | 9,6 °C | Bourg-Saint-Maurice, 2,6 °C | Nice, 15,9 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -58,12 +58,12 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
 | 31 décembre | 7,2 | 7,1 | 7,3 | 7,2 | 7,1 | **7,2** | 5,6 |
-| 1er janvier | 7,5 | 6,8 | 7,5 | 7,3 | 6,7 | **7,3** | 5,6 |
-| 2 janvier | 6,2 | 6,1 | 6,3 | 6,3 | 6,1 | **6,2** | 5,5 |
+| 1er janvier | 7,5 | 6,8 | 7,5 | 7,3 | 6,6 | **7,3** | 5,6 |
+| 2 janvier | 6,2 | 6,1 | 6,3 | 6,3 | 6,0 | **6,2** | 5,5 |
 | 3 janvier | 3,8 | 3,5 | 4,2 | 3,8 | 3,6 | **3,8** | 5,5 |
-| 4 janvier | 3,2 | 3,0 | 3,0 | 2,6 | 2,9 | **3,1** | 5,5 |
-| 5 janvier | 4,7 | 4,7 | 5,4 | 4,5 | 4,4 | **5,0** | 5,5 |
-| 6 janvier | 8,6 | 8,1 | 9,9 | 7,8 | 7,2 | **8,3** | 5,5 |
+| 4 janvier | 3,2 | 3,0 | 3,0 | 2,6 | 2,8 | **3,1** | 5,5 |
+| 5 janvier | 4,7 | 4,7 | 5,4 | 4,5 | 4,2 | **5,0** | 5,5 |
+| 6 janvier | 8,6 | 8,1 | 9,9 | 7,8 | 7,3 | **8,3** | 5,5 |
 | 7 janvier | 10,5 | 10,3 | – | 10,0 | 9,0 | **9,9** | 5,5 |
 | 8 janvier | 11,1 | 11,6 | – | 10,2 | 9,3 | **10,6** | 5,5 |
 | 9 janvier | 9,3 | 10,1 | – | 8,5 | 8,1 | **9,0** | 5,5 |
