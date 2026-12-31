@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 1 h**, heure de Paris (8,0 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 2 h**, heure de Paris (7,7 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -31,7 +31,7 @@ Dernières mesures : **31 décembre 2026 à 1 h**, heure de Paris (8,0 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 7,5 °C | Bourg-Saint-Maurice, 2,6 °C | Marseille, 11,8 °C |
+| Température minimale | 7,1 °C | Bourg-Saint-Maurice, 1,6 °C | Marseille, 11,1 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -50,12 +50,12 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 7,2 | 6,9 | 7,5 | 7,1 | 6,8 | **7,2** | 5,6 |
-| 1er janvier | 7,6 | 7,0 | 7,9 | 7,3 | 6,7 | **7,5** | 5,6 |
-| 2 janvier | 6,4 | 6,2 | 6,9 | 6,6 | 6,2 | **6,5** | 5,5 |
-| 3 janvier | 3,9 | 3,7 | 4,8 | 4,1 | 3,7 | **4,1** | 5,5 |
-| 4 janvier | 3,3 | 3,8 | 3,6 | 3,7 | 3,1 | **3,6** | 5,5 |
-| 5 janvier | 4,9 | 5,6 | 6,0 | 6,6 | 4,9 | **5,5** | 5,5 |
+| 31 décembre | 7,2 | 7,0 | 7,4 | 7,0 | 6,8 | **7,2** | 5,6 |
+| 1er janvier | 7,6 | 7,0 | 7,7 | 7,3 | 6,7 | **7,4** | 5,6 |
+| 2 janvier | 6,4 | 6,2 | 6,8 | 6,6 | 6,2 | **6,5** | 5,5 |
+| 3 janvier | 3,9 | 3,6 | 4,6 | 4,1 | 3,7 | **4,0** | 5,5 |
+| 4 janvier | 3,3 | 3,3 | 3,4 | 3,7 | 3,1 | **3,3** | 5,5 |
+| 5 janvier | 4,9 | 4,9 | 6,0 | 6,6 | 4,9 | **5,2** | 5,5 |
 | 6 janvier | 9,5 | 8,9 | 9,9 | 8,8 | 7,5 | **8,9** | 5,5 |
 | 7 janvier | 11,3 | 9,5 | – | 9,3 | 8,6 | **9,6** | 5,5 |
 | 8 janvier | 11,5 | 8,7 | – | 9,3 | 8,3 | **9,4** | 5,5 |
