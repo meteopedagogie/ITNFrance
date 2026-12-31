@@ -204,7 +204,7 @@ emission,jour,modele,prevision
 2026-12-30,2027-01-07,ecmwf_ifs025_ensemble_mean,7.23
 2026-12-30,2027-01-08,ecmwf_ifs025_ensemble_mean,7.88
 2026-12-30,2027-01-09,ecmwf_ifs025_ensemble_mean,7.7
-2026-12-31,2026-12-31,ecmwf_aifs025_single,7.18
+2026-12-31,2026-12-31,ecmwf_aifs025_single,7.23
 2026-12-31,2027-01-01,ecmwf_aifs025_single,7.48
 2026-12-31,2027-01-02,ecmwf_aifs025_single,6.15
 2026-12-31,2027-01-03,ecmwf_aifs025_single,3.77
@@ -215,7 +215,7 @@ emission,jour,modele,prevision
 2026-12-31,2027-01-08,ecmwf_aifs025_single,11.06
 2026-12-31,2027-01-09,ecmwf_aifs025_single,9.27
 2026-12-31,2027-01-10,ecmwf_aifs025_single,5.56
-2026-12-31,2026-12-31,ecmwf_ifs,7.07
+2026-12-31,2026-12-31,ecmwf_ifs,7.12
 2026-12-31,2027-01-01,ecmwf_ifs,6.84
 2026-12-31,2027-01-02,ecmwf_ifs,6.09
 2026-12-31,2027-01-03,ecmwf_ifs,3.55
@@ -226,14 +226,14 @@ emission,jour,modele,prevision
 2026-12-31,2027-01-08,ecmwf_ifs,11.64
 2026-12-31,2027-01-09,ecmwf_ifs,10.12
 2026-12-31,2027-01-10,ecmwf_ifs,8.05
-2026-12-31,2026-12-31,icon_global,7.27
+2026-12-31,2026-12-31,icon_global,7.3
 2026-12-31,2027-01-01,icon_global,7.48
 2026-12-31,2027-01-02,icon_global,6.35
 2026-12-31,2027-01-03,icon_global,4.21
 2026-12-31,2027-01-04,icon_global,3.04
 2026-12-31,2027-01-05,icon_global,5.43
 2026-12-31,2027-01-06,icon_global,9.92
-2026-12-31,2026-12-31,ecmwf_aifs025_ensemble_mean,7.17
+2026-12-31,2026-12-31,ecmwf_aifs025_ensemble_mean,7.23
 2026-12-31,2027-01-01,ecmwf_aifs025_ensemble_mean,7.24
 2026-12-31,2027-01-02,ecmwf_aifs025_ensemble_mean,6.4
 2026-12-31,2027-01-03,ecmwf_aifs025_ensemble_mean,3.81
@@ -244,7 +244,7 @@ emission,jour,modele,prevision
 2026-12-31,2027-01-08,ecmwf_aifs025_ensemble_mean,9.05
 2026-12-31,2027-01-09,ecmwf_aifs025_ensemble_mean,8.48
 2026-12-31,2027-01-10,ecmwf_aifs025_ensemble_mean,7.56
-2026-12-31,2026-12-31,ecmwf_ifs025_ensemble_mean,7.05
+2026-12-31,2026-12-31,ecmwf_ifs025_ensemble_mean,7.11
 2026-12-31,2027-01-01,ecmwf_ifs025_ensemble_mean,6.71
 2026-12-31,2027-01-02,ecmwf_ifs025_ensemble_mean,6.14
 2026-12-31,2027-01-03,ecmwf_ifs025_ensemble_mean,3.6
