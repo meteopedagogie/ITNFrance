@@ -2,12 +2,12 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 5 h**, heure de Paris (7,0 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 6 h**, heure de Paris (6,8 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
-| Mois jusqu'au 29 décembre (mesuré) | 7,87 °C | +1,8 °C |
-| Journée du 31 décembre (mesures, puis prévision) | 7,1 °C | +1,6 °C |
+| Mois jusqu'au 30 décembre (mesuré) | 7,87 °C | +1,8 °C |
+| Journée du 31 décembre (mesures, puis prévision) | 7,1 °C | +1,5 °C |
 | **Projection pour décembre 2026** | **7,8 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
@@ -20,8 +20,8 @@ Dernières mesures : **31 décembre 2026 à 5 h**, heure de Paris (7,0 °C en mo
 
 | | |
 |---|---|
-| Écart à la normale depuis le 1er janvier (au 29 décembre) | **+2,18 °C** |
-| Température moyenne depuis le 1er janvier | 15,20 °C |
+| Écart à la normale depuis le 1er janvier (au 30 décembre) | **+2,18 °C** |
+| Température moyenne depuis le 1er janvier | 15,18 °C |
 | **Projection pour l'année 2026** | **15,16 °C** (± 0,00) |
 | **Écart à la normale projeté pour l'année 2026** | **+2,18 °C** |
 
@@ -31,7 +31,7 @@ Dernières mesures : **31 décembre 2026 à 5 h**, heure de Paris (7,0 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 6,5 °C | Bourg-Saint-Maurice, 0,0 °C | Agen, 9,5 °C |
+| Température minimale | 6,2 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,4 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -50,17 +50,17 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 7,1 | 6,9 | 7,3 | 7,0 | 6,8 | **7,1** | 5,6 |
-| 1er janvier | 7,6 | 7,0 | 7,7 | 7,3 | 6,8 | **7,4** | 5,6 |
-| 2 janvier | 6,4 | 6,2 | 6,8 | 6,6 | 6,3 | **6,5** | 5,5 |
-| 3 janvier | 3,9 | 3,6 | 4,6 | 3,9 | 3,7 | **4,0** | 5,5 |
-| 4 janvier | 3,3 | 3,3 | 3,4 | 3,2 | 3,0 | **3,3** | 5,5 |
-| 5 janvier | 4,9 | 4,9 | 6,0 | 5,4 | 4,6 | **5,2** | 5,5 |
+| 31 décembre | 7,1 | 6,9 | 7,3 | 6,9 | 6,8 | **7,1** | 5,6 |
+| 1er janvier | 7,5 | 7,0 | 7,7 | 7,3 | 6,8 | **7,4** | 5,6 |
+| 2 janvier | 6,2 | 6,2 | 6,8 | 6,6 | 6,3 | **6,4** | 5,5 |
+| 3 janvier | 3,8 | 3,6 | 4,6 | 3,9 | 3,7 | **4,0** | 5,5 |
+| 4 janvier | 3,4 | 3,3 | 3,4 | 3,2 | 3,0 | **3,4** | 5,5 |
+| 5 janvier | 5,0 | 4,9 | 6,0 | 5,4 | 4,6 | **5,3** | 5,5 |
 | 6 janvier | 9,5 | 8,9 | 9,9 | 8,3 | 7,5 | **8,8** | 5,5 |
-| 7 janvier | 11,3 | 9,5 | – | 9,3 | 8,6 | **9,7** | 5,5 |
-| 8 janvier | 11,5 | 8,7 | – | 9,5 | 8,3 | **9,5** | 5,5 |
-| 9 janvier | 10,9 | 10,1 | – | 8,7 | 7,9 | **9,4** | 5,5 |
-| 10 janvier | 9,1 | 9,2 | – | 7,3 | 7,1 | **8,1** | 5,5 |
+| 7 janvier | 9,6 | 9,5 | – | 9,3 | 8,6 | **9,2** | 5,5 |
+| 8 janvier | 10,8 | 8,7 | – | 9,5 | 8,3 | **9,3** | 5,5 |
+| 9 janvier | 10,7 | 10,1 | – | 8,7 | 7,9 | **9,3** | 5,5 |
+| 10 janvier | 9,5 | 9,2 | – | 7,3 | 7,1 | **8,2** | 5,5 |
 
 Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
