@@ -2,12 +2,12 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 4 h**, heure de Paris (7,2 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 5 h**, heure de Paris (7,0 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 29 décembre (mesuré) | 7,87 °C | +1,8 °C |
-| Journée du 31 décembre (mesures, puis prévision) | 7,2 °C | +1,6 °C |
+| Journée du 31 décembre (mesures, puis prévision) | 7,1 °C | +1,6 °C |
 | **Projection pour décembre 2026** | **7,8 °C** | **+1,8 °C** |
 | Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
@@ -31,7 +31,7 @@ Dernières mesures : **31 décembre 2026 à 4 h**, heure de Paris (7,2 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 6,7 °C | Bourg-Saint-Maurice, 0,0 °C | Marseille, 9,9 °C |
+| Température minimale | 6,5 °C | Bourg-Saint-Maurice, 0,0 °C | Agen, 9,5 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -44,13 +44,13 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | ICON Global | 7,85 °C |
 | Ensemble IA (AIFS) | 7,84 °C |
 | Ensemble classique (IFS) | 7,83 °C |
-| **Projection retenue** | **7,85 °C** |
+| **Projection retenue** | **7,84 °C** |
 
 ## Prévision jour par jour
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 7,1 | 6,9 | 7,4 | 7,0 | 6,8 | **7,2** | 5,6 |
+| 31 décembre | 7,1 | 6,9 | 7,3 | 7,0 | 6,8 | **7,1** | 5,6 |
 | 1er janvier | 7,6 | 7,0 | 7,7 | 7,3 | 6,8 | **7,4** | 5,6 |
 | 2 janvier | 6,4 | 6,2 | 6,8 | 6,6 | 6,3 | **6,5** | 5,5 |
 | 3 janvier | 3,9 | 3,6 | 4,6 | 3,9 | 3,7 | **4,0** | 5,5 |
