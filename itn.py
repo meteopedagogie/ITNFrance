@@ -284,7 +284,19 @@ def projection(V, J, part, aujourdhui):
         s += valeur(d, ens)
         courbe.append(s / (i + 1))
     return {"jours": jours, "ens": ens, "par": par, "centre": courbe[-1], "bas": courbe[-1] - marge, "haut": courbe[-1] + marge,
-            "courbe": courbe, "trous": trous}
+            "courbe": courbe, "trous": trous, "fini": False,
+            # la moyenne finale du mois n'est annoncée que si les prévisions vont jusqu'au dernier jour
+            "visible": (jours[-1] - aujourdhui).days <= HORIZON}
+
+
+def mois_termine(V, premier):
+    """Bilan d'un mois complet, au même format que la projection ; None s'il manque un jour."""
+    jours = [premier + i * JOUR for i in range(calendar.monthrange(premier.year, premier.month)[1])]
+    if any(d not in V for d in jours):
+        return None
+    m = moyenne([V[d] for d in jours])
+    return {"jours": jours, "ens": {}, "par": {}, "centre": m, "bas": m, "haut": m, "trous": [], "fini": True, "visible": True,
+            "courbe": [moyenne([V[d] for d in jours[:i + 1]]) for i in range(len(jours))]}
 
 
 def bilan_annee(V, R, annee, aujourdhui):
@@ -317,11 +329,14 @@ def bilan_annee(V, R, annee, aujourdhui):
                         t += R["ens"].get(d, normale(d)) - normale(d)
                         suite.append((d, t / k))
                 B["projection"] = {"centre": centre, "marge": marge, "suite": suite}
+                if R["visible"]:
+                    ecarts[12] = (round(R["centre"], 2) - SOCLE["mensuelles"][11], False)   # décembre projeté, comme l'année
+                    B["decembre_projete"] = True
     return B
 
 
 # ---------- sorties ----------
-def image(V, J, R, aujourdhui):
+def image(V, J, R, aujourdhui, fichier="images/itn.png"):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -344,12 +359,13 @@ def image(V, J, R, aujourdhui):
     suite = obs[-1] + JOUR if obs else J1
     depart = [(x(obs[-1]), V[obs[-1]])] if obs else []
     haut.plot([x(d) for d in R["jours"]], [normale(d) for d in R["jours"]], color="#999", lw=2, ls=(0, (5, 4)), zorder=2, label="Normale")
-    for m, nom in MODELES.items():
+    for m, nom in ({} if R["fini"] else MODELES).items():
         P = depart + [(x(d), J[m][d]) for d in sorted(J.get(m, {})) if suite <= d <= fin]
         if P:
             haut.plot(*zip(*P), color=teintes[m], lw=1.8, zorder=3, marker="o" if len(P) < 3 else None, label=nom)
     P = depart + [(x(d), R["ens"][d]) for d in sorted(R["ens"]) if suite <= d <= fin]
-    haut.plot(*zip(*P), color=rouge, lw=4, zorder=4, marker="o" if len(P) < 3 else None, label="Projection retenue")
+    if P and not R["fini"]:
+        haut.plot(*zip(*P), color=rouge, lw=4, zorder=4, marker="o" if len(P) < 3 else None, label="Projection retenue")
     if obs:
         haut.plot([x(d) for d in obs], [V[d] for d in obs], color=noir, lw=3.2, marker="o", ms=6, zorder=5, label="Mesuré")
     haut.set_title("Indicateur de chaque jour", loc="left", fontsize=17, fontweight="bold", color=noir, pad=30)
@@ -361,22 +377,34 @@ def image(V, J, R, aujourdhui):
     X = list(range(1, len(C) + 1))
     if i0:
         bas.plot(X[:i0], C[:i0], color=noir, lw=3.2, zorder=4)
-    p0 = max(i0 - 1, 0)
-    marge = (R["haut"] - R["bas"]) / 2
-    pas = max(len(X) - 1 - p0, 1)
-    Z = [marge * math.sqrt((i - p0) / pas) for i in range(p0, len(X))]
-    bas.fill_between(X[p0:], [c - q for c, q in zip(C[p0:], Z)], [c + q for c, q in zip(C[p0:], Z)], color=rouge, alpha=.16, lw=0)
-    bas.plot(X[p0:], C[p0:], color=rouge, lw=3.2, zorder=3)
-    bas.plot(X[-1], C[-1], "o", ms=11, color=rouge, mec="white", mew=2, zorder=5, clip_on=False)
-    norm = SOCLE["mensuelles"][aujourdhui.month - 1]
+    norm = SOCLE["mensuelles"][J1.month - 1]
     bas.axhline(norm, color="#999", lw=2, ls=(0, (5, 4)), zorder=2)
     bas.set_title("Moyenne du mois, jour après jour", loc="left", fontsize=17, fontweight="bold", color=noir, pad=10)
-    bas.annotate(f"{nb(R['centre'])} °C", (X[-1], C[-1]), xytext=(18, 4), textcoords="offset points", va="center",
-                 fontsize=27, fontweight="bold", color=rouge, annotation_clip=False)
-    bas.annotate(f"entre {nb(R['bas'])} et {nb(R['haut'])}", (X[-1], C[-1]), xytext=(18, -22), textcoords="offset points",
-                 va="center", fontsize=14, color=gris, annotation_clip=False)
+    if R["visible"] and not R["fini"]:
+        p0 = max(i0 - 1, 0)
+        marge = (R["haut"] - R["bas"]) / 2
+        pas = max(len(X) - 1 - p0, 1)
+        M = [marge * math.sqrt((i - p0) / pas) for i in range(p0, len(X))]
+        bas.fill_between(X[p0:], [c - q for c, q in zip(C[p0:], M)], [c + q for c, q in zip(C[p0:], M)], color=rouge, alpha=.16, lw=0)
+        bas.plot(X[p0:], C[p0:], color=rouge, lw=3.2, zorder=3)
+        xf, yf, teinte, detail = X[-1], C[-1], rouge, f"entre {nb(R['bas'])} et {nb(R['haut'])}"
+    elif i0:
+        xf, yf, teinte, detail = X[i0 - 1], C[i0 - 1], noir, "moyenne du mois" if R["fini"] else "à ce jour"
+    else:
+        xf, yf = None, norm + 1
+    vus = C if R["visible"] else C[:i0]
+    bornes = [norm, *vus]
+    if max(bornes) - min(bornes) < 2:   # échelle minimale, pour ne pas exagérer de petits écarts
+        milieu = (max(bornes) + min(bornes)) / 2
+        bas.set_ylim(milieu - 1.2, milieu + 1.2)
+    if xf:
+        bas.plot(xf, yf, "o", ms=11, color=teinte, mec="white", mew=2, zorder=5, clip_on=False)
+        bas.annotate(f"{nb(yf)} °C", (X[-1], yf), xytext=(18, 4), textcoords="offset points", va="center",
+                     fontsize=27, fontweight="bold", color=teinte, annotation_clip=False)
+        bas.annotate(detail, (X[-1], yf), xytext=(18, -22), textcoords="offset points",
+                     va="center", fontsize=14, color=gris, annotation_clip=False)
     y0, y1 = bas.get_ylim()
-    ecart = (norm - C[-1]) / (y1 - y0) * .235 * 9 * 72   # en points, pour éviter que les étiquettes se touchent
+    ecart = (norm - yf) / (y1 - y0) * .235 * 9 * 72   # en points, pour éviter que les étiquettes se touchent
     decale = -44 - ecart if -44 < ecart <= -8 else 0 if not -8 < ecart < 30 else 32 - ecart
     bas.annotate(f"normale {nb(norm)}", (X[-1], norm), xytext=(18, decale), textcoords="offset points", va="center",
                  fontsize=14, color=gris, annotation_clip=False)
@@ -389,17 +417,97 @@ def image(V, J, R, aujourdhui):
         a.locator_params(axis="y", nbins=5, integer=True)
         entiers = all(abs(v - round(v)) < 1e-6 for v in a.get_yticks())
         a.yaxis.set_major_formatter(lambda v, _, n=0 if entiers else 1: f"{nb(v, n)}°")
-        if i0:
+        if i0 and not R["fini"]:
             a.axvline(i0 + .5, color="#bbb", lw=1.2, zorder=1)
         for s in a.spines.values():
             s.set_visible(False)
     haut.set_xticklabels([])
-    fig.text(.03, .935, f"Indicateur thermique national : {MOIS[aujourdhui.month - 1]} {aujourdhui.year}", fontsize=26, fontweight="bold", color=noir)
-    fig.text(.03, .892, "Température moyenne de la France, 30 stations. " + (f"Mesures jusqu'au {date_fr(obs[-1])}, puis projection" if obs
-             else f"Projection au {date_fr(aujourdhui)}"), fontsize=16.5, color=gris)
+    fig.text(.03, .935, f"Indicateur thermique national : {MOIS[J1.month - 1]} {J1.year}", fontsize=26, fontweight="bold", color=noir)
+    if R["fini"]:
+        sous = "Bilan du mois complet, comparé à la normale 1991-2020"
+    elif obs:
+        sous = f"Mesures jusqu'au {date_fr(obs[-1])}, puis " + ("projection jusqu'à la fin du mois" if R["visible"] else "projection à 10 jours")
+    else:
+        sous = f"Début du mois : projection à 10 jours, au {date_fr(aujourdhui)}"
+    fig.text(.03, .892, "Température moyenne de la France, 30 stations. " + sous, fontsize=16.5, color=gris)
+    fig.text(.97, .06, "Source : Météo-France" if R["fini"] else "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right",
+             fontsize=15, fontweight="bold", color=noir)
+    signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
+    fig.savefig(fichier)
+    plt.close(fig)
+
+
+def moyenne_a_ce_jour(V, aujourdhui):
+    """(jours mesurés du mois, leur moyenne, la normale de ces mêmes jours)."""
+    d = [q for q in sorted(V) if (q.year, q.month) == (aujourdhui.year, aujourdhui.month) and q < aujourdhui]
+    return (d, moyenne([V[q] for q in d]), moyenne([normale(q) for q in d])) if d else ([], None, None)
+
+
+def image_jours(V, R, aujourdhui):
+    """Jour après jour : mesuré, normale, et les 10 jours qui suivent la dernière valeur mesurée."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib import font_manager as fm
+    from matplotlib import patheffects as contour
+    from signature import signer
+    for p in ("Regular", "Bold"):
+        fm.fontManager.addfont(f"polices/Inter-{p}.otf")
+    plt.rcParams["font.family"] = "Inter"
+    noir, gris, rouge = "#1a1a1a", "#666666", "#e34a1c"
+    dernier = max(d for d in V if d < aujourdhui)
+    # depuis le 1er du mois, avec toujours au moins 15 jours mesurés pour situer la tendance
+    debut, fin = min(aujourdhui.replace(day=1), dernier - 14 * JOUR), dernier + 10 * JOUR
+    axe = [debut + i * JOUR for i in range((fin - debut).days + 1)]
+    x = lambda d: (d - debut).days
+    obs, suite = [d for d in axe if d in V and d <= dernier], [d for d in axe if d > dernier and d in R["ens"]]
+    fig = plt.figure(figsize=(16, 9), dpi=120, facecolor="white")
+    a = fig.add_axes([.055, .19, .915, .53])
+    a.plot([x(d) for d in axe], [normale(d) for d in axe], color="#8a8a8a", lw=2.6, ls=(0, (5, 4)), zorder=2, label="Normale 1991-2020")
+    Y = [V[dernier]] + [R["ens"][d] for d in suite]
+    XS = [x(d) for d in [dernier] + suite]
+    M = [0] + [1.28 * SOCLE["erreur"][min(max((d - aujourdhui).days, 0), HORIZON)] for d in suite]
+    a.fill_between(XS, [y - m for y, m in zip(Y, M)], [y + m for y, m in zip(Y, M)], color=rouge, alpha=.13, lw=0, zorder=1, label="Marge d'erreur")
+    a.plot(XS, Y, color=rouge, lw=4, marker="o", ms=7, zorder=3, label="Projection à 10 jours")
+    a.plot([x(d) for d in obs], [V[d] for d in obs], color=noir, lw=4, marker="o", ms=7, zorder=4, label="Mesuré")
+    for i, (d, y) in enumerate(zip(suite, Y[1:])):
+        avant, apres = Y[i] - y, (Y[i + 2] - y) if i + 2 < len(Y) else 0
+        dessous = min(avant, apres) > .4 or avant + apres > 3 and min(avant, apres) > -.2   # creux net : chiffre sous le point
+        decale = 0 if dessous else 16 if avant > 1.5 and apres < 1 else -16 if apres > 1.5 and avant < 1 else 0   # pente forte : on s'écarte de la ligne
+        a.annotate(nb(y), (x(d), y), xytext=(decale, -13 if dessous else 12), textcoords="offset points", ha="center",
+                   va="top" if dessous else "bottom", fontsize=15, fontweight="bold", color=rouge, zorder=6,
+                   path_effects=[contour.withStroke(linewidth=4, foreground="white")])
+    h, l = a.get_legend_handles_labels()
+    ordre = [l.index(t) for t in ("Mesuré", "Projection à 10 jours", "Marge d'erreur", "Normale 1991-2020")]
+    a.legend([h[i] for i in ordre], [l[i] for i in ordre], loc="lower left", bbox_to_anchor=(-.008, 1.0), ncol=4, frameon=False,
+             fontsize=15, handlelength=1.8, columnspacing=1.8)
+    a.axvline(x(dernier) + .5, color="#bbb", lw=1.2, zorder=1)
+    ticks = [d for d in axe if d.day == 1 or (d.day % 5 == 0 and d.day < 30)]
+    if debut not in ticks and all((t - debut).days > 1 for t in ticks):
+        ticks.insert(0, debut)
+    if fin not in ticks and all((fin - t).days > 1 for t in ticks):
+        ticks.append(fin)
+    abreges = "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split()
+    a.set_xticks([x(d) for d in ticks])
+    a.set_xticklabels([f"{'1er' if d.day == 1 else d.day} {abreges[d.month - 1]}" for d in ticks])
+    a.set_xlim(-.6, len(axe) - .4)
+    a.margins(y=.12)
+    a.grid(axis="y", color="#e6e6e6")
+    a.set_axisbelow(True)
+    a.tick_params(length=0, labelsize=15, colors="#555", pad=8)
+    a.locator_params(axis="y", nbins=6, integer=True)
+    a.yaxis.set_major_formatter(lambda v, _: f"{nb(v, 0 if abs(v - round(v)) < 1e-6 else 1)}°")
+    for z in a.spines.values():
+        z.set_visible(False)
+    fig.text(.03, .935, "Indicateur thermique national, jour après jour", fontsize=26, fontweight="bold", color=noir)
+    fig.text(.03, .892, f"Température moyenne de la France, 30 stations. Mesures jusqu'au {date_fr(dernier)}, puis projection pour les 10 jours suivants", fontsize=16.5, color=gris)
+    jours, m, n = moyenne_a_ce_jour(V, aujourdhui)
+    if jours:
+        periode = f"Le 1er {MOIS[aujourdhui.month - 1]}" if len(jours) == 1 else f"Du 1er au {jours[-1].day} {MOIS[aujourdhui.month - 1]}"
+        fig.text(.03, .832, f"{periode} : {nb(m)} °C en moyenne (normale : {nb(n)} °C)", fontsize=19, fontweight="bold", color=noir)
     fig.text(.97, .06, "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
-    fig.savefig("images/itn.png")
+    fig.savefig("images/itn_jours.png")
     plt.close(fig)
 
 
@@ -450,6 +558,9 @@ def image_annee(B, reperes):
         haut.bar(milieux[m - 1], e, width=21, color=rouge if e > 0 else bleu, alpha=1 if fini else .45, zorder=2)
         haut.annotate(nb(e, 1, True), (milieux[m - 1], e), xytext=(0, 5 if e >= 0 else -5), textcoords="offset points", ha="center",
                       va="bottom" if e >= 0 else "top", fontsize=16, fontweight="bold", color=noir)
+        if not fini:   # de l'autre côté de la ligne, où il n'y a pas de barre
+            haut.annotate("projection" if B.get("decembre_projete") else "à ce jour", (milieux[m - 1], 0), xytext=(0, -6 if e >= 0 else 6),
+                          textcoords="offset points", ha="center", va="top" if e >= 0 else "bottom", fontsize=13, color=gris)
     haut.set_yticks([])
     haut.set_xticks(milieux)
     haut.set_xticklabels("janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.".split())
@@ -577,12 +688,19 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
     if aujourdhui in R["ens"]:
         x = R["ens"][aujourdhui]
         L.append(f"| Journée du {date_fr(aujourdhui)} (mesures, puis prévision) | {nb(x)} °C | {nb(x - normale(aujourdhui), 1, True)} °C |")
-    L += [f"| **Projection pour {mois}** | **{nb(R['centre'])} °C** | **{nb(R['centre'] - norm, 1, True)} °C** |",
-          f"| Fourchette (8 chances sur 10, indicative) | {nb(R['bas'])} à {nb(R['haut'])} °C | |",
-          f"| Normale 1991-2020 {de(MOIS[aujourdhui.month - 1])} | {nb(norm)} °C | |", ""]
+    if R["visible"]:
+        L += [f"| **Projection pour {mois}** | **{nb(R['centre'])} °C** | **{nb(R['centre'] - norm, 1, True)} °C** |",
+              f"| Fourchette (8 chances sur 10, indicative) | {nb(R['bas'])} à {nb(R['haut'])} °C | |"]
+    L += [f"| Normale 1991-2020 {de(MOIS[aujourdhui.month - 1])} | {nb(norm)} °C | |", ""]
+    if not R["visible"]:
+        L += [f"*La moyenne finale du mois sera projetée à partir du {date_fr(R['jours'][-1] - HORIZON * JOUR)}, quand les prévisions à {HORIZON} jours couvriront toute la fin du mois.*", ""]
     if alertes:
         L += ["> **À vérifier :** " + " ; ".join(alertes), ""]
-    L += ["![Indicateur thermique national](images/itn.png)", "", "*Images refaites une fois par jour ; chiffres actualisés chaque heure.*", ""]
+    L += ["## Jour après jour, avec les 10 jours suivants", "", "![Indicateur jour après jour](images/itn_jours.png)", "",
+          f"## Le mois : {mois}", "", "![Indicateur thermique national](images/itn.png)", "", "*Images refaites une fois par jour ; chiffres actualisés chaque heure.*", ""]
+    veille = aujourdhui.replace(day=1) - JOUR
+    if not R["visible"] and os.path.exists(f"images/itn_{veille:%Y-%m}.png"):
+        L += [f"### Bilan {de(MOIS[veille.month - 1])} {veille.year}", "", f"![Bilan du mois](images/itn_{veille:%Y-%m}.png)", ""]
     L += readme_annee(B, aujourdhui)
     a = {n: e[0] for n, e in E.items() if e[0] is not None}
     b = {n: e[1] for n, e in E.items() if e[1] is not None}
@@ -593,12 +711,10 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
                 i, s = min(q, key=q.get), max(q, key=q.get)
                 L.append(f"| {titre} | {nb(moyenne(list(q.values())))} °C | {i}, {nb(q[i])} °C | {s}, {nb(q[s])} °C |")
         L += ["", "Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).", ""]
-    L += ["## Projection du mois par modèle", "", "| Modèle | Fin de mois |", "|---|---|"]
-    L += [f"| {nom} | {nb(R['par'][m], 2)} °C |" for m, nom in TOUS.items() if m in R["par"]]
-    L += [f"| **Projection retenue** | **{nb(R['centre'], 2)} °C** |", ""]
-    reste = (R["jours"][-1] - aujourdhui).days - HORIZON
-    if reste > 0:
-        L += [f"Au-delà de {HORIZON} jours, la fin du mois ({reste} jour{'s' * (reste > 1)}) est complétée par la normale.", ""]
+    if R["visible"]:
+        L += ["## Projection du mois par modèle", "", "| Modèle | Fin de mois |", "|---|---|"]
+        L += [f"| {nom} | {nb(R['par'][m], 2)} °C |" for m, nom in TOUS.items() if m in R["par"]]
+        L += [f"| **Projection retenue** | **{nb(R['centre'], 2)} °C** |", ""]
     L += ["## Prévision jour par jour", "", "| Jour | " + " | ".join(TOUS.values()) + " | Retenu | Normale |", "|---|" + "---|" * 7]
     for k in range(HORIZON + 1):
         d = aujourdhui + k * JOUR
@@ -625,9 +741,10 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
         L += [f"| {ligne(k)} | {cellules(noms, k)} |" for k in range(1, HORIZON + 1) if cellules(noms, k)]
         L += ["", "## Déterministes ou ensembles ?", "",
               "Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision unique, ou la moyenne de 51 scénarios.", "",
-              "| | " + " | ".join(t for t, _ in FAMILLES.values()) + " |", "|---|---|---|",
-              f"| **Projection pour {mois}** | " + " | ".join(
-                  "–" if not all(m in R["par"] for m in q) else f"{nb(moyenne([R['par'][m] for m in q]), 2)} °C" for _, q in FAMILLES.values()) + " |"]
+              "| | " + " | ".join(t for t, _ in FAMILLES.values()) + " |", "|---|---|---|"]
+        if R["visible"]:
+            L.append(f"| **Projection pour {mois}** | " + " | ".join(
+                "–" if not all(m in R["par"] for m in q) else f"{nb(moyenne([R['par'][m] for m in q]), 2)} °C" for _, q in FAMILLES.values()) + " |")
         L += [f"| Erreur {ligne(k)} | {cellules(FAMILLES, k)} |" for k in range(1, HORIZON + 1) if all((f, k) in S for f in FAMILLES)]
         L += ["", "De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour après jour.", ""]
     bouts = lire_csv("donnees/mensuel.csv")[-12:]
@@ -655,7 +772,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
           "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
           "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés",
           "- `donnees/socle.json` : normales et marges d'erreur",
-          "- `donnees/reperes.csv` : années repères, pour comparaison", "- `images/itn_annee_AAAA.png` : graphique de chaque année", "",
+          "- `donnees/reperes.csv` : années repères, pour comparaison", "- `images/itn_AAAA-MM.png` et `images/itn_annee_AAAA.png` : bilans de chaque mois et de chaque année", "",
           "Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
           "Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>"]
     with open("README.md", "w", encoding="utf-8") as f:
@@ -738,10 +855,16 @@ def principal(tout, maintenant):
         L += [{"emission": cle, "jour": d.isoformat(), "modele": m, "prevision": round(J[m][d], 2)} for m in J for d in sorted(J[m]) if d >= aujourdhui]
         ecrire_csv("donnees/previsions.csv", ["emission", "jour", "modele", "prevision"], L)
         L = [r for r in lire_csv("donnees/projections.csv") if r["emission"] != cle]
-        L.append({"emission": cle, "mois": cle[:7], **{m: round(x, 2) for m, x in R["par"].items()},
-                  "moyenne": round(R["centre"], 2), "bas": round(R["bas"], 2), "haut": round(R["haut"], 2)})
+        if R["visible"]:
+            L.append({"emission": cle, "mois": cle[:7], **{m: round(x, 2) for m, x in R["par"].items()},
+                      "moyenne": round(R["centre"], 2), "bas": round(R["bas"], 2), "haut": round(R["haut"], 2)})
         ecrire_csv("donnees/projections.csv", ["emission", "mois", *TOUS, "moyenne", "bas", "haut"], L)
         image(V, J, R, aujourdhui)
+        image_jours(V, R, aujourdhui)
+        veille = aujourdhui.replace(day=1) - JOUR   # bilan du mois qui vient de finir
+        fini = mois_termine(V, veille.replace(day=1))
+        if fini and (tout or aujourdhui.day <= 7):
+            image(V, J, fini, aujourdhui, f"images/itn_{veille:%Y-%m}.png")
         if aujourdhui.month == 1 and aujourdhui.day <= 7:   # bilan de l'année qui vient de finir
             passe = bilan_annee(V, None, aujourdhui.year - 1, aujourdhui)
             if passe["jours"]:
