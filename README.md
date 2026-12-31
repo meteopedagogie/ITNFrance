@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 10 h**, heure de Paris (6,6 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 11 h**, heure de Paris (7,4 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -32,7 +32,7 @@ Dernières mesures : **31 décembre 2026 à 10 h**, heure de Paris (6,6 °C en m
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
 | Température minimale | 5,2 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
-| Température maximale | 7,1 °C | Bourg-Saint-Maurice, 0,6 °C | Perpignan, 12,5 °C |
+| Température maximale | 7,9 °C | Bourg-Saint-Maurice, 1,8 °C | Perpignan, 12,8 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -40,7 +40,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Modèle | Fin de mois |
 |---|---|
-| Européen IA (AIFS) | 7,83 °C |
+| Européen IA (AIFS) | 7,84 °C |
 | Européen classique (IFS) | 7,83 °C |
 | ICON Global | 7,84 °C |
 | Ensemble IA (AIFS) | 7,83 °C |
@@ -51,7 +51,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 6,8 | 6,8 | 7,0 | 6,7 | 6,7 | **6,9** | 5,6 |
+| 31 décembre | 6,8 | 6,8 | 7,0 | 6,8 | 6,7 | **6,9** | 5,6 |
 | 1er janvier | 7,5 | 6,9 | 7,7 | 7,2 | 6,8 | **7,4** | 5,6 |
 | 2 janvier | 6,2 | 6,2 | 6,8 | 6,4 | 6,3 | **6,4** | 5,5 |
 | 3 janvier | 3,8 | 3,6 | 4,6 | 3,8 | 3,7 | **4,0** | 5,5 |
