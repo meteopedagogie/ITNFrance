@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 17 h**, heure de Paris (7,5 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 18 h**, heure de Paris (6,8 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -37,7 +37,7 @@ Dernières mesures : **31 décembre 2026 à 17 h**, heure de Paris (7,5 °C en m
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,0 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
+| Température minimale | 4,9 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
 | Température maximale | 9,6 °C | Bourg-Saint-Maurice, 2,6 °C | Nice, 15,9 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
@@ -47,7 +47,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Modèle | Fin de mois |
 |---|---|
 | Européen IA (AIFS) | 7,85 °C |
-| Européen classique (IFS) | 7,85 °C |
+| Européen classique (IFS) | 7,84 °C |
 | ICON Global | 7,85 °C |
 | Ensemble IA (AIFS) | 7,85 °C |
 | Ensemble classique (IFS) | 7,84 °C |
@@ -57,7 +57,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 7,2 | 7,1 | 7,3 | 7,2 | 7,1 | **7,2** | 5,6 |
+| 31 décembre | 7,2 | 7,1 | 7,2 | 7,2 | 7,1 | **7,2** | 5,6 |
 | 1er janvier | 7,5 | 6,8 | 7,5 | 7,3 | 6,6 | **7,3** | 5,6 |
 | 2 janvier | 6,2 | 6,1 | 6,3 | 6,3 | 6,0 | **6,2** | 5,5 |
 | 3 janvier | 3,8 | 3,5 | 4,2 | 3,8 | 3,6 | **3,8** | 5,5 |
@@ -91,7 +91,7 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,85 °C | 7,85 °C |
+| **Projection pour décembre 2026** | 7,84 °C | 7,84 °C |
 | Erreur 1 jour avant | **0,33 °C** | 0,77 °C |
 | Erreur 2 jours avant | **0,38 °C** | 0,78 °C |
 | Erreur 3 jours avant | **0,46 °C** | 0,76 °C |
