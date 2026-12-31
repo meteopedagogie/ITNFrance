@@ -58,16 +58,16 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
 | 31 décembre | 7,2 | 7,1 | 7,3 | 7,2 | 7,1 | **7,2** | 5,6 |
-| 1er janvier | 7,5 | 6,8 | 7,5 | 7,2 | 6,7 | **7,3** | 5,6 |
-| 2 janvier | 6,2 | 6,1 | 6,3 | 6,4 | 6,1 | **6,2** | 5,5 |
+| 1er janvier | 7,5 | 6,8 | 7,5 | 7,3 | 6,7 | **7,3** | 5,6 |
+| 2 janvier | 6,2 | 6,1 | 6,3 | 6,3 | 6,1 | **6,2** | 5,5 |
 | 3 janvier | 3,8 | 3,5 | 4,2 | 3,8 | 3,6 | **3,8** | 5,5 |
-| 4 janvier | 3,2 | 3,0 | 3,0 | 2,9 | 2,9 | **3,1** | 5,5 |
-| 5 janvier | 4,7 | 4,7 | 5,4 | 5,4 | 4,4 | **5,0** | 5,5 |
-| 6 janvier | 8,6 | 8,1 | 9,9 | 8,1 | 7,2 | **8,4** | 5,5 |
-| 7 janvier | 10,5 | 10,3 | – | 9,2 | 9,0 | **9,7** | 5,5 |
-| 8 janvier | 11,1 | 11,6 | – | 9,1 | 9,3 | **10,3** | 5,5 |
+| 4 janvier | 3,2 | 3,0 | 3,0 | 2,6 | 2,9 | **3,1** | 5,5 |
+| 5 janvier | 4,7 | 4,7 | 5,4 | 4,5 | 4,4 | **5,0** | 5,5 |
+| 6 janvier | 8,6 | 8,1 | 9,9 | 7,8 | 7,2 | **8,3** | 5,5 |
+| 7 janvier | 10,5 | 10,3 | – | 10,0 | 9,0 | **9,9** | 5,5 |
+| 8 janvier | 11,1 | 11,6 | – | 10,2 | 9,3 | **10,6** | 5,5 |
 | 9 janvier | 9,3 | 10,1 | – | 8,5 | 8,1 | **9,0** | 5,5 |
-| 10 janvier | 5,6 | 8,0 | – | 7,6 | 7,3 | **7,1** | 5,5 |
+| 10 janvier | 5,6 | 8,0 | – | 7,2 | 7,3 | **7,0** | 5,5 |
 
 Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
