@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 6 h**, heure de Paris (6,8 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 7 h**, heure de Paris (6,4 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -31,7 +31,7 @@ Dernières mesures : **31 décembre 2026 à 6 h**, heure de Paris (6,8 °C en mo
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 6,2 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,4 °C |
+| Température minimale | 5,8 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,4 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -50,7 +50,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 7,1 | 6,9 | 7,3 | 6,9 | 6,8 | **7,1** | 5,6 |
+| 31 décembre | 7,0 | 6,9 | 7,3 | 6,9 | 6,8 | **7,1** | 5,6 |
 | 1er janvier | 7,5 | 7,0 | 7,7 | 7,3 | 6,8 | **7,4** | 5,6 |
 | 2 janvier | 6,2 | 6,2 | 6,8 | 6,6 | 6,3 | **6,4** | 5,5 |
 | 3 janvier | 3,8 | 3,6 | 4,6 | 3,9 | 3,7 | **4,0** | 5,5 |
