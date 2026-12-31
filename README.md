@@ -2,15 +2,21 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **31 décembre 2026 à 13 h**, heure de Paris (8,6 °C en moyenne dans les 30 stations).
+Dernières mesures : **31 décembre 2026 à 14 h**, heure de Paris (8,7 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 30 décembre (mesuré) | 7,87 °C | +1,8 °C |
-| Journée du 31 décembre (mesures, puis prévision) | 7,0 °C | +1,5 °C |
+| Journée du 31 décembre (mesures, puis prévision) | 7,2 °C | +1,6 °C |
 | **Projection pour décembre 2026** | **7,8 °C** | **+1,8 °C** |
-| Fourchette (8 chances sur 10, indicative) | 7,8 à 7,8 °C | |
+| Fourchette (8 chances sur 10, indicative) | 7,8 à 7,9 °C | |
 | Normale 1991-2020 de décembre | 6,1 °C | |
+
+## Jour après jour, avec les 10 jours suivants
+
+![Indicateur jour après jour](images/itn_jours.png)
+
+## Le mois : décembre 2026
 
 ![Indicateur thermique national](images/itn.png)
 
@@ -22,7 +28,7 @@ Dernières mesures : **31 décembre 2026 à 13 h**, heure de Paris (8,6 °C en m
 |---|---|
 | Écart à la normale depuis le 1er janvier (au 30 décembre) | **+2,18 °C** |
 | Température moyenne depuis le 1er janvier | 15,18 °C |
-| **Projection pour l'année 2026** | **15,15 °C** (± 0,00) |
+| **Projection pour l'année 2026** | **15,16 °C** (± 0,00) |
 | **Écart à la normale projeté pour l'année 2026** | **+2,18 °C** |
 
 ![Année 2026 en France](images/itn_annee_2026.png)
@@ -31,8 +37,8 @@ Dernières mesures : **31 décembre 2026 à 13 h**, heure de Paris (8,6 °C en m
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,2 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
-| Température maximale | 9,0 °C | Bourg-Saint-Maurice, 1,8 °C | Nice, 15,0 °C |
+| Température minimale | 5,1 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
+| Température maximale | 9,4 °C | Bourg-Saint-Maurice, 2,1 °C | Nice, 15,2 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -40,23 +46,23 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Modèle | Fin de mois |
 |---|---|
-| Européen IA (AIFS) | 7,84 °C |
+| Européen IA (AIFS) | 7,85 °C |
 | Européen classique (IFS) | 7,84 °C |
-| ICON Global | 7,84 °C |
-| Ensemble IA (AIFS) | 7,84 °C |
+| ICON Global | 7,85 °C |
+| Ensemble IA (AIFS) | 7,85 °C |
 | Ensemble classique (IFS) | 7,84 °C |
-| **Projection retenue** | **7,84 °C** |
+| **Projection retenue** | **7,85 °C** |
 
 ## Prévision jour par jour
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 7,0 | 6,9 | 7,1 | 7,0 | 6,9 | **7,0** | 5,6 |
-| 1er janvier | 7,5 | 6,8 | 7,7 | 7,2 | 6,7 | **7,3** | 5,6 |
-| 2 janvier | 6,2 | 6,1 | 6,8 | 6,4 | 6,1 | **6,4** | 5,5 |
-| 3 janvier | 3,8 | 3,5 | 4,6 | 3,8 | 3,6 | **4,0** | 5,5 |
-| 4 janvier | 3,2 | 3,0 | 3,4 | 2,9 | 2,9 | **3,2** | 5,5 |
-| 5 janvier | 4,7 | 4,7 | 6,0 | 5,4 | 4,4 | **5,1** | 5,5 |
+| 31 décembre | 7,2 | 7,1 | 7,3 | 7,2 | 7,0 | **7,2** | 5,6 |
+| 1er janvier | 7,5 | 6,8 | 7,5 | 7,2 | 6,7 | **7,3** | 5,6 |
+| 2 janvier | 6,2 | 6,1 | 6,3 | 6,4 | 6,1 | **6,2** | 5,5 |
+| 3 janvier | 3,8 | 3,5 | 4,2 | 3,8 | 3,6 | **3,8** | 5,5 |
+| 4 janvier | 3,2 | 3,0 | 3,0 | 2,9 | 2,9 | **3,1** | 5,5 |
+| 5 janvier | 4,7 | 4,7 | 5,4 | 5,4 | 4,4 | **5,0** | 5,5 |
 | 6 janvier | 8,6 | 8,1 | 9,9 | 8,1 | 7,2 | **8,4** | 5,5 |
 | 7 janvier | 10,5 | 10,3 | – | 9,2 | 9,0 | **9,7** | 5,5 |
 | 8 janvier | 11,1 | 11,6 | – | 9,1 | 9,3 | **10,3** | 5,5 |
@@ -133,7 +139,7 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour
 - `donnees/mensuel.csv` : mois terminés
 - `donnees/socle.json` : normales et marges d'erreur
 - `donnees/reperes.csv` : années repères, pour comparaison
-- `images/itn_annee_AAAA.png` : graphique de chaque année
+- `images/itn_AAAA-MM.png` et `images/itn_annee_AAAA.png` : bilans de chaque mois et de chaque année
 
 Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
 
