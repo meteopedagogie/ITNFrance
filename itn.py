@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from commun import (ENSEMBLES, HEURE, HORIZON, JOUR, MINI, MODELES, NOMS, STATIONS, TOUS, UTC, anciennes_previsions, ecrire_csv,
+from commun import (ENSEMBLES, GOOGLE, HEURE, HORIZON, JOUR, MINI, MODELES, NOMS, STATIONS, TOUS, UTC, anciennes_previsions, ecrire_csv,
                     fenetres, lire_csv, melange, moyenne, national, national_prevu, par_station, quotidiens, recette)
 
 PARIS = ZoneInfo("Europe/Paris")
@@ -121,15 +121,15 @@ def mesures(maintenant):
 def previsions():
     """{modèle: {station: {heure: température}}}"""
     F = {}
-    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES)):
+    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES), (ENSEMBLE, GOOGLE)):
         try:
             R = par_station(url, ["temperature_2m"], liste, past_days=3, forecast_days=HORIZON + 2)
             for m in liste:
-                F[m] = {n: C.get(f"temperature_2m_{m}", {}) for n, C in R.items()}
+                F[m] = {n: C.get(f"temperature_2m_{m}", C.get("temperature_2m", {})) for n, C in R.items()}
         except (requests.RequestException, KeyError, ValueError) as e:
             if liste is MODELES:
                 raise
-            print("Ensembles indisponibles :", e)
+            print("Indisponible :", ", ".join(liste.values()), e)
     return F
 
 
@@ -430,7 +430,7 @@ def image(V, J, R, aujourdhui, fichier="images/itn.png"):
     else:
         sous = f"Début du mois : projection à 10 jours, au {date_fr(aujourdhui)}"
     fig.text(.03, .892, "Température moyenne de la France, 30 stations. " + sous, fontsize=16.5, color=gris)
-    fig.text(.97, .06, "Source : Météo-France" if R["fini"] else "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right",
+    fig.text(.97, .06, "Source : Météo-France" if R["fini"] else "Source : Météo-France ; prévisions CEPMMT, DWD et Google, via Open-Meteo", ha="right",
              fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig(fichier)
@@ -538,7 +538,7 @@ def image_jours(V, R, aujourdhui):
         periode = f"Le 1er {MOIS[aujourdhui.month - 1]}" if len(jours) == 1 else f"Du 1er au {jours[-1].day} {MOIS[aujourdhui.month - 1]}"
         fig.text(.03, .832, f"{periode} : {nb(m)} °C en moyenne (normale : {nb(n)} °C)" +
                  (f". Mois entier, projection : {nb(C[bout])} °C" if bout < fin else ""), fontsize=19, fontweight="bold", color=bleu)
-    fig.text(.97, .06, "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
+    fig.text(.97, .06, "Source : Météo-France ; prévisions CEPMMT, DWD et Google, via Open-Meteo", ha="right", fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig("images/itn_jours.png")
     plt.close(fig)
@@ -677,7 +677,7 @@ def image_annee(B, reperes):
     else:
         sous = "Le graphique se construira jour après jour"
     fig.text(.03, .892, sous, fontsize=16.5, color=gris)
-    source = "Source : Météo-France ; prévisions CEPMMT et DWD, via Open-Meteo" if P else "Source : Météo-France"
+    source = "Source : Météo-France ; prévisions CEPMMT, DWD et Google, via Open-Meteo" if P else "Source : Météo-France"
     fig.text(.97, .06, source, ha="right", fontsize=15, fontweight="bold", color=noir)
     signer(fig, .97, .025, "Réalisation : @MeteoPedagogie", ha="right", fontsize=15, fontweight="bold", color=noir)
     fig.savefig(f"images/itn_annee_{an}.png")
@@ -748,11 +748,11 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
         L += ["## Projection du mois par modèle", "", "| Modèle | Fin de mois |", "|---|---|"]
         L += [f"| {nom} | {nb(R['par'][m], 2)} °C |" for m, nom in TOUS.items() if m in R["par"]]
         L += [f"| **Projection retenue** | **{nb(R['centre'], 2)} °C** |", ""]
-    L += ["## Prévision jour par jour", "", "| Jour | " + " | ".join(TOUS.values()) + " | Retenu | Normale |", "|---|" + "---|" * 7]
+    L += ["## Prévision jour par jour", "", "| Jour | " + " | ".join(TOUS.values()) + " | Retenu | Normale |", "|---|" + "---|" * (len(TOUS) + 2)]
     for k in range(HORIZON + 1):
         d = aujourdhui + k * JOUR
         L.append(f"| {date_fr(d)} | " + " | ".join(nb(J.get(m, {}).get(d)) for m in TOUS) + f" | **{nb(R['ens'].get(d))}** | {nb(normale(d))} |")
-    L += ["", "Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.", ""]
+    L += ["", "Valeur retenue : jusqu'à 3 jours, moyenne des modèles AIFS, IFS et ICON Global ; à 4 et 5 jours, WeatherNext 2 s'y ajoute ; à 6 et 7 jours, les ensembles européens aussi ; de 8 à 10 jours, la même moyenne sans ICON Global.", ""]
     mm = sorted({r["mois"] for r in scores})
     if mm:
         a, m = map(int, mm[-1].split("-"))
@@ -770,7 +770,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
 
         L += [f"## Quel modèle est le meilleur ? {MOIS[m - 1].capitalize()} {a}", "",
               f"Erreur moyenne sur l'indicateur quotidien, prévisions brutes, {n} jour{'s' * (n > 1)}. En gras, le meilleur.", "",
-              "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * 6]
+              "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * len(noms)]
         L += [f"| {ligne(k)} | {cellules(noms, k)} |" for k in range(1, HORIZON + 1) if cellules(noms, k)]
         L += ["", "## Déterministes ou ensembles ?", "",
               "Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision unique, ou la moyenne de 51 scénarios.", "",
@@ -806,7 +806,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
           "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés",
           "- `donnees/socle.json` : normales et marges d'erreur",
           "- `donnees/reperes.csv` : années repères, pour comparaison", "- `images/itn_AAAA-MM.png` et `images/itn_annee_AAAA.png` : bilans de chaque mois et de chaque année", "",
-          "Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
+          "Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT, DWD et Google (WeatherNext 2) via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
           "Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>"]
     with open("README.md", "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")

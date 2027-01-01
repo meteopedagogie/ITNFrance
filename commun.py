@@ -15,15 +15,18 @@ FICHIERS = "https://www.data.gouv.fr/api/1/datasets/donnees-climatologiques-de-b
 ANCIENS = "https://previous-runs-api.open-meteo.com/v1/forecast"
 MODELES = {"ecmwf_aifs025_single": "Européen IA (AIFS)", "ecmwf_ifs": "Européen classique (IFS)", "icon_global": "ICON Global"}
 ENSEMBLES = {"ecmwf_aifs025_ensemble_mean": "Ensemble IA (AIFS)", "ecmwf_ifs025_ensemble_mean": "Ensemble classique (IFS)"}
-TOUS = {**MODELES, **ENSEMBLES}
+GOOGLE = {"google_weathernext2_ensemble_mean": "IA de Google (WeatherNext 2)"}   # ajouté le 31 décembre 2026, après un test de juillet à décembre
+TOUS = {**MODELES, **ENSEMBLES, **GOOGLE}
 HORIZON = 10
 MINI = 25   # nombre minimal de stations pour calculer l'indicateur
 
 
 def recette(k):
     """Modèles moyennés à k jours d'échéance."""
-    if k <= 5:
+    if k <= 3:   # à si courte échéance, WeatherNext 2 (une valeur toutes les 6 heures) n'améliore pas les extrêmes du jour
         return list(MODELES)
+    if k <= 5:
+        return [*MODELES, *GOOGLE]
     if k <= 7:
         return list(TOUS)
     return [m for m in TOUS if m != "icon_global"]
