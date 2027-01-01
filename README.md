@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **1er janvier 2027 à 10 h**, heure de Paris (7,2 °C en moyenne dans les 30 stations).
+Dernières mesures : **1er janvier 2027 à 11 h**, heure de Paris (8,0 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -36,7 +36,7 @@ Dernières mesures : **1er janvier 2027 à 10 h**, heure de Paris (7,2 °C en mo
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
 | Température minimale | 3,8 °C | Bourg-Saint-Maurice, −2,6 °C | Bordeaux, 6,9 °C |
-| Température maximale | 7,4 °C | Bourg-Saint-Maurice, −0,9 °C | Bastia, 13,4 °C |
+| Température maximale | 8,2 °C | Bourg-Saint-Maurice, 1,3 °C | Bastia, 14,6 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -44,7 +44,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|---|---|
-| 1er janvier | 6,9 | 6,7 | 7,3 | 6,7 | 6,5 | 6,7 | 7,1 | **7,0** | 5,6 |
+| 1er janvier | 7,0 | 6,7 | 7,3 | 6,8 | 6,6 | 6,8 | 7,1 | **7,0** | 5,6 |
 | 2 janvier | 6,0 | 5,9 | 6,5 | 6,1 | 5,8 | 5,7 | 6,5 | **6,2** | 5,5 |
 | 3 janvier | 3,7 | 3,6 | 4,5 | 3,7 | 3,6 | 3,4 | 4,0 | **3,9** | 5,5 |
 | 4 janvier | 3,1 | 3,1 | 3,4 | 2,5 | 3,2 | 3,0 | 3,5 | **3,3** | 5,5 |
