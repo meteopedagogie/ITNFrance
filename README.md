@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **1er janvier 2027 à 22 h**, heure de Paris (7,6 °C en moyenne dans les 30 stations).
+Dernières mesures : **1er janvier 2027 à 23 h**, heure de Paris (7,3 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -44,17 +44,17 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|---|---|
-| 1er janvier | 7,2 | 7,2 | 7,2 | 7,2 | 7,2 | 7,2 | 7,3 | **7,2** | 5,6 |
-| 2 janvier | 6,0 | 6,0 | 6,5 | 5,9 | 5,7 | 5,5 | 6,2 | **6,2** | 5,5 |
+| 1er janvier | 7,2 | 7,2 | 7,2 | 7,2 | 7,2 | 7,2 | 7,2 | **7,2** | 5,6 |
+| 2 janvier | 6,0 | 6,0 | 6,5 | 6,0 | 5,7 | 5,5 | 6,2 | **6,2** | 5,5 |
 | 3 janvier | 3,7 | 3,7 | 4,5 | 3,7 | 3,6 | 3,3 | 4,0 | **4,0** | 5,5 |
 | 4 janvier | 3,3 | 3,1 | 3,3 | 2,9 | 3,2 | 2,6 | 3,5 | **3,3** | 5,5 |
-| 5 janvier | 5,1 | 5,3 | 4,5 | 5,1 | 5,1 | 4,6 | 3,9 | **4,7** | 5,5 |
-| 6 janvier | 9,4 | 9,3 | 8,6 | 8,7 | 8,5 | 8,2 | 8,7 | **8,8** | 5,5 |
-| 7 janvier | 11,7 | 9,6 | 10,7 | 10,4 | 10,0 | 9,8 | 11,5 | **10,5** | 5,5 |
-| 8 janvier | 8,9 | 7,3 | – | 9,2 | 8,7 | 9,0 | 11,3 | **9,1** | 5,5 |
+| 5 janvier | 5,1 | 5,3 | 4,5 | 4,8 | 5,1 | 4,6 | 3,9 | **4,7** | 5,5 |
+| 6 janvier | 9,4 | 9,3 | 8,6 | 8,6 | 8,5 | 8,2 | 8,7 | **8,8** | 5,5 |
+| 7 janvier | 11,7 | 9,6 | 10,7 | 10,5 | 10,0 | 9,8 | 11,5 | **10,5** | 5,5 |
+| 8 janvier | 8,9 | 7,3 | – | 9,1 | 8,7 | 9,0 | 11,3 | **9,1** | 5,5 |
 | 9 janvier | 5,8 | 4,6 | – | 7,3 | 6,1 | 7,0 | – | **6,1** | 5,5 |
-| 10 janvier | 5,5 | 2,9 | – | 6,8 | 5,6 | 6,4 | – | **5,5** | 5,5 |
-| 11 janvier | 5,9 | 4,4 | – | 6,6 | 6,6 | 6,7 | – | **6,0** | 5,5 |
+| 10 janvier | 5,5 | 2,9 | – | 6,7 | 5,6 | 6,4 | – | **5,5** | 5,5 |
+| 11 janvier | 5,9 | 4,4 | – | 6,7 | 6,6 | 6,7 | – | **6,0** | 5,5 |
 
 Valeur retenue : jusqu'à 3 jours, moyenne des modèles AIFS, IFS et ICON Global ; à 4 et 5 jours, WeatherNext 2 s'y ajoute ; à 6 et 7 jours, les ensembles européens aussi ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).
 
