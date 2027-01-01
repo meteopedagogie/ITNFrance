@@ -1,73 +1,59 @@
-# Indicateur thermique national : décembre 2026
+# Indicateur thermique national : janvier 2027
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **1er janvier 2027 à 0 h**, heure de Paris (5,4 °C en moyenne dans les 30 stations).
+Dernières mesures : **1er janvier 2027 à 1 h**, heure de Paris (5,3 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
-| Mois jusqu'au 30 décembre (mesuré) | 7,87 °C | +1,8 °C |
-| Journée du 31 décembre (mesures, puis prévision) | 7,2 °C | +1,6 °C |
-| **Projection pour décembre 2026** | **7,8 °C** | **+1,8 °C** |
-| Fourchette (8 chances sur 10, indicative) | 7,8 à 7,8 °C | |
-| Normale 1991-2020 de décembre | 6,1 °C | |
+| Journée du 1er janvier (mesures, puis prévision) | 7,0 °C | +1,4 °C |
+| Normale 1991-2020 de janvier | 5,5 °C | |
+
+*La moyenne finale du mois sera projetée à partir du 21 janvier, quand les prévisions à 10 jours couvriront toute la fin du mois.*
 
 ## Jour après jour, avec les 10 jours suivants
 
 ![Indicateur jour après jour](images/itn_jours.png)
 
-## Le mois : décembre 2026
+## Le mois : janvier 2027
 
 ![Indicateur thermique national](images/itn.png)
 
 *Images refaites une fois par jour ; chiffres actualisés chaque heure.*
 
-## Année 2026
+## Année 2027
 
-| | |
-|---|---|
-| Écart à la normale depuis le 1er janvier (au 30 décembre) | **+2,18 °C** |
-| Température moyenne depuis le 1er janvier | 15,18 °C |
-| **Projection pour l'année 2026** | **15,16 °C** (± 0,00) |
-| **Écart à la normale projeté pour l'année 2026** | **+2,18 °C** |
+![Année 2027 en France](images/itn_annee_2027.png)
+
+*Mesures seulement. La projection pour l'année entière apparaîtra en décembre, au plus tard le 15.*
+
+### Bilan de l'année 2026
 
 ![Année 2026 en France](images/itn_annee_2026.png)
 
-## Aujourd'hui, 31 décembre, jusqu'à présent
+## Aujourd'hui, 1er janvier, jusqu'à présent
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 4,8 °C | Bourg-Saint-Maurice, 0,0 °C | Nice, 9,0 °C |
-| Température maximale | 9,6 °C | Bourg-Saint-Maurice, 2,6 °C | Nice, 15,9 °C |
+| Température minimale | 4,7 °C | Bourg-Saint-Maurice, −0,2 °C | Nice, 9,4 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
-
-## Projection du mois par modèle
-
-| Modèle | Fin de mois |
-|---|---|
-| Européen IA (AIFS) | 7,85 °C |
-| Européen classique (IFS) | 7,85 °C |
-| ICON Global | 7,85 °C |
-| Ensemble IA (AIFS) | 7,85 °C |
-| Ensemble classique (IFS) | 7,85 °C |
-| **Projection retenue** | **7,85 °C** |
 
 ## Prévision jour par jour
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|
-| 31 décembre | 7,2 | 7,2 | 7,2 | 7,2 | 7,2 | **7,2** | 5,6 |
-| 1er janvier | 7,2 | 6,8 | 7,5 | 6,9 | 6,5 | **7,1** | 5,6 |
-| 2 janvier | 6,0 | 5,9 | 6,3 | 6,0 | 5,8 | **6,0** | 5,5 |
-| 3 janvier | 3,8 | 3,6 | 4,3 | 3,6 | 3,6 | **3,9** | 5,5 |
-| 4 janvier | 3,3 | 3,1 | 3,4 | 3,0 | 3,2 | **3,2** | 5,5 |
-| 5 janvier | 5,3 | 5,1 | 5,7 | 5,2 | 4,9 | **5,3** | 5,5 |
-| 6 janvier | 9,3 | 9,2 | 9,7 | 8,6 | 8,4 | **9,0** | 5,5 |
+| 1er janvier | 7,0 | 6,6 | 7,4 | 6,7 | 6,4 | **7,0** | 5,6 |
+| 2 janvier | 6,0 | 5,9 | 6,2 | 5,9 | 5,8 | **6,0** | 5,5 |
+| 3 janvier | 3,7 | 3,6 | 4,3 | 3,7 | 3,6 | **3,9** | 5,5 |
+| 4 janvier | 3,2 | 3,2 | 3,3 | 2,9 | 3,1 | **3,2** | 5,5 |
+| 5 janvier | 5,2 | 5,8 | 5,6 | 5,0 | 4,7 | **5,5** | 5,5 |
+| 6 janvier | 9,3 | 9,6 | 9,7 | 8,6 | 8,4 | **9,5** | 5,5 |
 | 7 janvier | 11,5 | 8,9 | 12,3 | 10,4 | 9,9 | **10,6** | 5,5 |
 | 8 janvier | 9,6 | 5,5 | – | 10,0 | 9,1 | **8,5** | 5,5 |
 | 9 janvier | 6,1 | 4,1 | – | 8,7 | 7,4 | **6,6** | 5,5 |
 | 10 janvier | 5,1 | 4,0 | – | 7,6 | 6,6 | **5,8** | 5,5 |
+| 11 janvier | 4,4 | 6,6 | – | 7,0 | 7,1 | **6,3** | 5,5 |
 
 Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
 
@@ -91,7 +77,6 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| **Projection pour décembre 2026** | 7,85 °C | 7,85 °C |
 | Erreur 1 jour avant | **0,33 °C** | 0,77 °C |
 | Erreur 2 jours avant | **0,38 °C** | 0,78 °C |
 | Erreur 3 jours avant | **0,46 °C** | 0,76 °C |
