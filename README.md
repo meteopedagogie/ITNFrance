@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **1er janvier 2027 à 1 h**, heure de Paris (5,3 °C en moyenne dans les 30 stations).
+Dernières mesures : **1er janvier 2027 à 2 h**, heure de Paris (5,3 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -35,41 +35,41 @@ Dernières mesures : **1er janvier 2027 à 1 h**, heure de Paris (5,3 °C en moy
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 4,7 °C | Bourg-Saint-Maurice, −0,2 °C | Nice, 9,4 °C |
+| Température minimale | 4,6 °C | Bourg-Saint-Maurice, −0,3 °C | Perpignan, 8,9 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
 ## Prévision jour par jour
 
-| Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Retenu | Normale |
-|---|---|---|---|---|---|---|---|
-| 1er janvier | 7,0 | 6,6 | 7,4 | 6,7 | 6,4 | **7,0** | 5,6 |
-| 2 janvier | 6,0 | 5,9 | 6,2 | 5,9 | 5,8 | **6,0** | 5,5 |
-| 3 janvier | 3,7 | 3,6 | 4,3 | 3,7 | 3,6 | **3,9** | 5,5 |
-| 4 janvier | 3,2 | 3,2 | 3,3 | 2,9 | 3,1 | **3,2** | 5,5 |
-| 5 janvier | 5,2 | 5,8 | 5,6 | 5,0 | 4,7 | **5,5** | 5,5 |
-| 6 janvier | 9,3 | 9,6 | 9,7 | 8,6 | 8,4 | **9,5** | 5,5 |
-| 7 janvier | 11,5 | 8,9 | 12,3 | 10,4 | 9,9 | **10,6** | 5,5 |
-| 8 janvier | 9,6 | 5,5 | – | 10,0 | 9,1 | **8,5** | 5,5 |
-| 9 janvier | 6,1 | 4,1 | – | 8,7 | 7,4 | **6,6** | 5,5 |
-| 10 janvier | 5,1 | 4,0 | – | 7,6 | 6,6 | **5,8** | 5,5 |
-| 11 janvier | 4,4 | 6,6 | – | 7,0 | 7,1 | **6,3** | 5,5 |
+| Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | Retenu | Normale |
+|---|---|---|---|---|---|---|---|---|
+| 1er janvier | 7,0 | 6,6 | 7,4 | 6,7 | 6,4 | 6,7 | **7,0** | 5,6 |
+| 2 janvier | 6,0 | 5,9 | 6,2 | 5,9 | 5,8 | 5,7 | **6,0** | 5,5 |
+| 3 janvier | 3,7 | 3,6 | 4,3 | 3,7 | 3,6 | 3,4 | **3,9** | 5,5 |
+| 4 janvier | 3,2 | 3,2 | 3,3 | 2,9 | 3,1 | 3,0 | **3,2** | 5,5 |
+| 5 janvier | 5,2 | 5,8 | 5,6 | 5,0 | 4,7 | 4,5 | **5,3** | 5,5 |
+| 6 janvier | 9,3 | 9,6 | 9,7 | 8,6 | 8,4 | 8,3 | **9,2** | 5,5 |
+| 7 janvier | 11,5 | 8,9 | 12,3 | 10,4 | 9,9 | 10,2 | **10,5** | 5,5 |
+| 8 janvier | 9,6 | 5,5 | – | 10,0 | 9,1 | 9,5 | **8,7** | 5,5 |
+| 9 janvier | 6,1 | 4,1 | – | 8,7 | 7,4 | 7,8 | **6,8** | 5,5 |
+| 10 janvier | 5,1 | 4,0 | – | 7,6 | 6,6 | 6,5 | **6,0** | 5,5 |
+| 11 janvier | 4,4 | 6,6 | – | 7,0 | 7,1 | 6,4 | **6,3** | 5,5 |
 
-Valeur retenue : moyenne des trois modèles jusqu'à 5 jours, des cinq à 6 et 7 jours, puis des quatre versions européennes jusqu'à 10 jours.
+Valeur retenue : jusqu'à 3 jours, moyenne des modèles AIFS, IFS et ICON Global ; à 4 et 5 jours, WeatherNext 2 s'y ajoute ; à 6 et 7 jours, les ensembles européens aussi ; de 8 à 10 jours, la même moyenne sans ICON Global.
 
 ## Quel modèle est le meilleur ? Décembre 2026
 
-Erreur moyenne sur l'indicateur quotidien, prévisions brutes, 29 jours. En gras, le meilleur.
+Erreur moyenne sur l'indicateur quotidien, prévisions brutes, 30 jours. En gras, le meilleur.
 
-| Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | Projection retenue |
-|---|---|---|---|---|---|---|
-| 1 jour avant | 0,36 °C | 0,41 °C | **0,27 °C** | 0,82 °C | 0,72 °C | 0,30 °C |
-| 2 jours avant | 0,44 °C | 0,46 °C | **0,35 °C** | 0,83 °C | 0,75 °C | **0,35 °C** |
-| 3 jours avant | 0,53 °C | 0,55 °C | 0,44 °C | 0,81 °C | 0,75 °C | **0,40 °C** |
-| 4 jours avant | 0,61 °C | 0,70 °C | 0,58 °C | 0,90 °C | 0,82 °C | **0,51 °C** |
-| 5 jours avant | 0,76 °C | 0,82 °C | 0,77 °C | 1,10 °C | 1,05 °C | **0,65 °C** |
-| 6 jours avant | **0,93 °C** | 1,21 °C | 1,25 °C | 1,49 °C | 1,58 °C | 1,17 °C |
-| 7 jours avant | **1,22 °C** | 1,78 °C | – | 1,91 °C | 2,05 °C | 1,71 °C |
+| Prévision faite | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | Projection retenue |
+|---|---|---|---|---|---|---|---|
+| 1 jour avant | 0,35 °C | 0,40 °C | **0,27 °C** | 0,81 °C | 0,71 °C | 0,72 °C | 0,29 °C |
+| 2 jours avant | 0,43 °C | 0,45 °C | **0,34 °C** | 0,82 °C | 0,74 °C | 0,71 °C | **0,34 °C** |
+| 3 jours avant | 0,51 °C | 0,53 °C | 0,43 °C | 0,80 °C | 0,74 °C | 0,73 °C | **0,39 °C** |
+| 4 jours avant | 0,60 °C | 0,68 °C | **0,56 °C** | 0,89 °C | 0,81 °C | 0,83 °C | 0,57 °C |
+| 5 jours avant | 0,73 °C | 0,79 °C | 0,76 °C | 1,08 °C | 1,04 °C | 0,92 °C | **0,68 °C** |
+| 6 jours avant | **0,90 °C** | 1,22 °C | 1,22 °C | 1,46 °C | 1,58 °C | 1,17 °C | 1,15 °C |
+| 7 jours avant | **1,20 °C** | 1,76 °C | – | 1,88 °C | 2,02 °C | 1,53 °C | 1,66 °C |
 
 ## Déterministes ou ensembles ?
 
@@ -77,13 +77,13 @@ Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision u
 
 | | Déterministes européens | Ensembles européens |
 |---|---|---|
-| Erreur 1 jour avant | **0,33 °C** | 0,77 °C |
-| Erreur 2 jours avant | **0,38 °C** | 0,78 °C |
-| Erreur 3 jours avant | **0,46 °C** | 0,76 °C |
-| Erreur 4 jours avant | **0,60 °C** | 0,85 °C |
-| Erreur 5 jours avant | **0,69 °C** | 1,08 °C |
-| Erreur 6 jours avant | **1,01 °C** | 1,54 °C |
-| Erreur 7 jours avant | **1,47 °C** | 1,98 °C |
+| Erreur 1 jour avant | **0,32 °C** | 0,76 °C |
+| Erreur 2 jours avant | **0,37 °C** | 0,77 °C |
+| Erreur 3 jours avant | **0,45 °C** | 0,75 °C |
+| Erreur 4 jours avant | **0,58 °C** | 0,83 °C |
+| Erreur 5 jours avant | **0,67 °C** | 1,06 °C |
+| Erreur 6 jours avant | **1,01 °C** | 1,52 °C |
+| Erreur 7 jours avant | **1,45 °C** | 1,95 °C |
 
 De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour après jour.
 
@@ -126,6 +126,6 @@ De 8 à 10 jours, la comparaison repose sur les prévisions archivées ici, jour
 - `donnees/reperes.csv` : années repères, pour comparaison
 - `images/itn_AAAA-MM.png` et `images/itn_annee_AAAA.png` : bilans de chaque mois et de chaque année
 
-Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT et DWD via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
+Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT, DWD et Google (WeatherNext 2) via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).
 
 Réalisation : @MeteoPedagogie <img src='logo/logo-meteo-pedagogie.png' alt='Logo Météo Pédagogie' height='28' align='absmiddle'>
