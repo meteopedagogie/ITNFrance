@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **1er janvier 2027 à 20 h**, heure de Paris (8,0 °C en moyenne dans les 30 stations).
+Dernières mesures : **1er janvier 2027 à 21 h**, heure de Paris (7,9 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -36,7 +36,7 @@ Dernières mesures : **1er janvier 2027 à 20 h**, heure de Paris (8,0 °C en mo
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
 | Température minimale | 3,8 °C | Bourg-Saint-Maurice, −2,6 °C | Bordeaux, 6,9 °C |
-| Température maximale | 10,5 °C | Bourg-Saint-Maurice, 1,5 °C | Bastia, 15,6 °C |
+| Température maximale | 10,6 °C | Bourg-Saint-Maurice, 1,5 °C | Bastia, 15,6 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
