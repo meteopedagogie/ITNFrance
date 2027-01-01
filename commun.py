@@ -16,20 +16,85 @@ ANCIENS = "https://previous-runs-api.open-meteo.com/v1/forecast"
 MODELES = {"ecmwf_aifs025_single": "Européen IA (AIFS)", "ecmwf_ifs": "Européen classique (IFS)", "icon_global": "ICON Global"}
 ENSEMBLES = {"ecmwf_aifs025_ensemble_mean": "Ensemble IA (AIFS)", "ecmwf_ifs025_ensemble_mean": "Ensemble classique (IFS)"}
 GOOGLE = {"google_weathernext2_ensemble_mean": "IA de Google (WeatherNext 2)"}   # ajouté le 31 décembre 2026, après un test de juillet à décembre
-TOUS = {**MODELES, **ENSEMBLES, **GOOGLE}
+# IA allemande (AICON), à l'essai depuis le 31 décembre 2026 : à chaque échéance, elle compte dans la prévision tant qu'elle ne la dégrade pas nettement.
+# Le programme compare chaque jour l'erreur avec et sans elle, sur les 60 derniers jours connus.
+APPRENTI = {"dwd_aicon_global_native": "IA allemande (AICON)"}
+TOUS = {**MODELES, **ENSEMBLES, **GOOGLE, **APPRENTI}
+MEMOIRE, MINIMUM, SEUIL = 60, 30, 0.02   # jours retenus, jours nécessaires pour juger, dégradation (°C) qui fait sortir AICON
+ADMIS = {}                               # {échéance: True ou False}, rempli au démarrage
 HORIZON = 10
 MINI = 25   # nombre minimal de stations pour calculer l'indicateur
 
 
-def recette(k):
-    """Modèles moyennés à k jours d'échéance."""
+def recette_de_base(k):
+    """Modèles moyennés à k jours d'échéance, sans AICON."""
     if k <= 3:   # à si courte échéance, WeatherNext 2 (une valeur toutes les 6 heures) n'améliore pas les extrêmes du jour
         return list(MODELES)
     if k <= 5:
         return [*MODELES, *GOOGLE]
     if k <= 7:
-        return list(TOUS)
-    return [m for m in TOUS if m != "icon_global"]
+        return [*MODELES, *ENSEMBLES, *GOOGLE]
+    return [m for m in (*MODELES, *ENSEMBLES, *GOOGLE) if m != "icon_global"]
+
+
+def recette(k):
+    """Modèles moyennés à k jours d'échéance, AICON comprise là où elle est admise."""
+    return recette_de_base(k) + (list(APPRENTI) if k <= 7 and ADMIS.get(min(max(k, 1), 6), True) else [])
+
+
+def juger(lignes):
+    """{échéance: (jours, erreur sans AICON, erreur avec, admise)} ; rejoue l'historique pour garder la même décision près du seuil."""
+    bilan = {}
+    for k in range(1, 7):
+        E, admise = sorted((l["jour"], float(l["sans"]), float(l["avec"])) for l in lignes if int(l["echeance"]) == k), True
+        for i in range(MINIMUM, len(E) + 1):
+            q = E[max(0, i - MEMOIRE):i]
+            gain = moyenne([x[1] for x in q]) - moyenne([x[2] for x in q])
+            admise = gain >= -SEUIL if admise else gain > 0
+        q = E[-MEMOIRE:]
+        if q:
+            bilan[k] = (len(q), moyenne([x[1] for x in q]), moyenne([x[2] for x in q]), admise)
+            ADMIS[k] = admise
+    return bilan
+
+
+def apprendre(P, V, part, echeance_biais, prolonge):
+    """Ajoute à donnees/apprentissage.csv l'erreur des derniers jours connus, avec et sans AICON, après correction du biais."""
+    lignes = {(l["jour"], int(l["echeance"])): l for l in lire_csv("donnees/apprentissage.csv")}
+    for k in range(1, 7):
+        base = recette_de_base(k)
+        for d in sorted(V)[-8:]:
+            if (d.isoformat(), k) in lignes:
+                continue
+            x = {}
+            for m in [*base, *APPRENTI]:
+                S, kb = P.get(m, {}).get(k, {}), min(k, echeance_biais)
+                B, c = P.get(m, {}).get(kb, {}), 0.0
+                if k <= echeance_biais or prolonge:
+                    e = [B[j] - V[j] for j in (d - i * JOUR for i in range(k + 1, k + 31)) if j in B and j in V]
+                    if len(e) < 15:
+                        continue
+                    c = part * moyenne(e)
+                if d in S:
+                    x[m] = S[d] - c
+            if len(x) == len(base) + len(APPRENTI):
+                lignes[d.isoformat(), k] = {"jour": d.isoformat(), "echeance": k, "sans": round(abs(moyenne([x[m] for m in base]) - V[d]), 2),
+                                            "avec": round(abs(moyenne(list(x.values())) - V[d]), 2)}
+    ecrire_csv("donnees/apprentissage.csv", ["jour", "echeance", "sans", "avec"], [lignes[c] for c in sorted(lignes)])
+
+
+def section_apprentissage(nb):
+    """Tableau de l'essai d'AICON, pour la page d'accueil."""
+    bilan = juger(lire_csv("donnees/apprentissage.csv"))
+    if not bilan:
+        return []
+    L = ["## L'IA allemande (AICON) à l'essai", "",
+         f"Erreur de notre prévision sans elle, puis avec elle, sur les {MEMOIRE} derniers jours connus au plus.", "",
+         "| Prévision faite | Sans AICON | Avec AICON | Jours | Décision |", "|---|---|---|---|---|"]
+    decision = {True: "**utilisée**", False: "écartée pour l'instant"}
+    L += [f"| {k} jour{'s' * (k > 1)} avant | {nb(a, 2)} °C | {nb(b, 2)} °C | {n} | {decision[ok]} |"
+          for k, (n, a, b, ok) in bilan.items()]
+    return L + ["", "La décision est revue chaque jour : à chaque échéance, AICON sort de la prévision si elle la dégrade de plus de 0,02 °C, et y revient dès qu'elle l'améliore.", ""]
 
 
 def moyenne(v):

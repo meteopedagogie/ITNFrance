@@ -17,8 +17,9 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-from commun import (ENSEMBLES, GOOGLE, HEURE, HORIZON, JOUR, MINI, MODELES, NOMS, STATIONS, TOUS, UTC, anciennes_previsions, ecrire_csv,
-                    fenetres, lire_csv, melange, moyenne, national, national_prevu, par_station, quotidiens, recette)
+from commun import (APPRENTI, ENSEMBLES, GOOGLE, HEURE, HORIZON, JOUR, MINI, MODELES, NOMS, STATIONS, TOUS, UTC, anciennes_previsions, apprendre, ecrire_csv,
+                    fenetres, juger, lire_csv, melange, moyenne, national, national_prevu, par_station, quotidiens, recette,
+                    section_apprentissage)
 
 PARIS = ZoneInfo("Europe/Paris")
 DIRECT = "https://public-api.meteofrance.fr/public/DPPaquetObs/v2/paquet/horaire"
@@ -121,7 +122,7 @@ def mesures(maintenant):
 def previsions():
     """{modèle: {station: {heure: température}}}"""
     F = {}
-    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES), (ENSEMBLE, GOOGLE)):
+    for url, liste in ((PREV, MODELES), (ENSEMBLE, ENSEMBLES), (ENSEMBLE, GOOGLE), (PREV, APPRENTI)):
         try:
             R = par_station(url, ["temperature_2m"], liste, past_days=3, forecast_days=HORIZON + 2)
             for m in liste:
@@ -752,7 +753,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
     for k in range(HORIZON + 1):
         d = aujourdhui + k * JOUR
         L.append(f"| {date_fr(d)} | " + " | ".join(nb(J.get(m, {}).get(d)) for m in TOUS) + f" | **{nb(R['ens'].get(d))}** | {nb(normale(d))} |")
-    L += ["", "Valeur retenue : jusqu'à 3 jours, moyenne des modèles AIFS, IFS et ICON Global ; à 4 et 5 jours, WeatherNext 2 s'y ajoute ; à 6 et 7 jours, les ensembles européens aussi ; de 8 à 10 jours, la même moyenne sans ICON Global.", ""]
+    L += ["", "Valeur retenue : jusqu'à 3 jours, moyenne des modèles AIFS, IFS et ICON Global ; à 4 et 5 jours, WeatherNext 2 s'y ajoute ; à 6 et 7 jours, les ensembles européens aussi ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).", ""]
     mm = sorted({r["mois"] for r in scores})
     if mm:
         a, m = map(int, mm[-1].split("-"))
@@ -772,7 +773,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
               f"Erreur moyenne sur l'indicateur quotidien, prévisions brutes, {n} jour{'s' * (n > 1)}. En gras, le meilleur.", "",
               "| Prévision faite | " + " | ".join(noms.values()) + " |", "|---|" + "---|" * len(noms)]
         L += [f"| {ligne(k)} | {cellules(noms, k)} |" for k in range(1, HORIZON + 1) if cellules(noms, k)]
-        L += ["", "## Déterministes ou ensembles ?", "",
+        L += ["", *section_apprentissage(nb), "## Déterministes ou ensembles ?", "",
               "Les mêmes modèles européens (IFS et AIFS) sous deux formes : une prévision unique, ou la moyenne de 51 scénarios.", "",
               "| | " + " | ".join(t for t, _ in FAMILLES.values()) + " |", "|---|---|---|"]
         if R["visible"]:
@@ -793,7 +794,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
           "Une station sans donnée est compensée par son écart habituel au reste du pays.",
           "- **Mesures :** données en direct de Météo-France, remplacées après environ deux jours par les fichiers quotidiens contrôlés. "
           f"Au-delà de {nb(TOLERANCE, 2)} °C d'écart entre les deux, une alerte s'affiche.",
-          "- **Prévisions :** minimales et maximales tirées des températures horaires de chaque modèle dans les 30 stations, jusqu'à 10 jours (environ 7 pour ICON Global). "
+          "- **Prévisions :** minimales et maximales tirées des températures horaires de chaque modèle dans les 30 stations, jusqu'à 10 jours (environ 7 pour ICON Global et AICON). "
           "Les trois quarts du biais des 30 derniers jours sont corrigés dans chaque station ; au-delà de 5 jours, avec le biais mesuré à 5 jours.",
           "- **Normales :** calculées sur 1991-2020 avec les mêmes 30 stations.",
           f"- **Fourchette :** erreurs des prévisions du {date_fr(dt.date.fromisoformat(p[0]), True)} au {date_fr(dt.date.fromisoformat(p[1]), True)} jusqu'à 7 jours, "
@@ -803,7 +804,7 @@ def readme(T, V, J, R, H, M, scores, alertes, aujourdhui, B):
           "## Fichiers", "",
           "- `donnees/journalier.csv` : indicateur de chaque jour depuis 2025", "- `donnees/horaires_AAAA.csv` : température moyenne des 30 stations, heure par heure",
           "- `donnees/previsions.csv` : prévisions archivées chaque jour", "- `donnees/projections.csv` : projection du mois, jour après jour",
-          "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/mensuel.csv` : mois terminés",
+          "- `donnees/scores.csv` : erreurs des modèles, mois par mois", "- `donnees/apprentissage.csv` : erreurs avec et sans AICON, jour par jour", "- `donnees/mensuel.csv` : mois terminés",
           "- `donnees/socle.json` : normales et marges d'erreur",
           "- `donnees/reperes.csv` : années repères, pour comparaison", "- `images/itn_AAAA-MM.png` et `images/itn_annee_AAAA.png` : bilans de chaque mois et de chaque année", "",
           "Sources : [Météo-France](https://meteo.data.gouv.fr/) (Licence Ouverte 2.0) ; CEPMMT, DWD et Google (WeatherNext 2) via [Open-Meteo](https://open-meteo.com) (CC BY 4.0). Police : Inter (licence OFL).", "",
@@ -855,13 +856,18 @@ def principal(tout, maintenant):
     if controle and aujourdhui - max(controle) > 6 * JOUR:
         alertes.append(f"fichiers de Météo-France non mis à jour depuis le {date_fr(max(controle))}")
 
+    juger(lire_csv("donnees/apprentissage.csv"))
+
     # 3. Une fois par jour : scores et biais des modèles, mois terminés
     if quotidien:
         A = anciennes_previsions(aujourdhui - 40 * JOUR, aujourdhui - 2 * JOUR)
         biais = biais_stations(A, Q, max(V))
         if biais:
             json.dump(biais, open("donnees/biais.json", "w", encoding="utf-8"), ensure_ascii=False)
-        neufs = calcul_scores(national_prevu(A, DECALAGES), V, aujourdhui) if biais else []
+        A = national_prevu(A, DECALAGES)
+        apprendre(A, V, PART_BIAIS, ECHEANCE_BIAIS, True)
+        juger(lire_csv("donnees/apprentissage.csv"))
+        neufs = calcul_scores(A, V, aujourdhui) if biais else []
         faits = {r["mois"] for r in neufs}
         ecrire_csv("donnees/scores.csv", ["mois", "modele", "echeance", "jours", "biais", "erreur"],
                    sorted([r for r in lire_csv("donnees/scores.csv") if r["mois"] not in faits] + neufs,
