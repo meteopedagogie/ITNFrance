@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **2 janvier 2027 à 18 h**, heure de Paris (5,5 °C en moyenne dans les 30 stations).
+Dernières mesures : **2 janvier 2027 à 19 h**, heure de Paris (5,2 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -45,8 +45,8 @@ Dernières mesures : **2 janvier 2027 à 18 h**, heure de Paris (5,5 °C en moye
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 3,6 °C | Orléans, −1,1 °C | Marseille, 9,3 °C |
-| Température maximale | 9,2 °C | Bourg-Saint-Maurice, 0,9 °C | Bastia, 16,7 °C |
+| Température minimale | 3,4 °C | Orléans, −1,1 °C | Marseille, 8,6 °C |
+| Température maximale | 9,2 °C | Bourg-Saint-Maurice, 0,9 °C | Bastia, 17,3 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
@@ -54,7 +54,7 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|---|---|
-| 2 janvier | 6,3 | 6,2 | 6,3 | 6,3 | 6,1 | 6,2 | 6,3 | **6,3** | 5,5 |
+| 2 janvier | 6,3 | 6,3 | 6,3 | 6,3 | 6,3 | 6,3 | 6,3 | **6,3** | 5,5 |
 | 3 janvier | 3,8 | 3,6 | 4,3 | 3,7 | 3,5 | 3,3 | 4,2 | **4,0** | 5,5 |
 | 4 janvier | 3,0 | 2,8 | 3,4 | 3,0 | 2,9 | 2,6 | 3,5 | **3,2** | 5,5 |
 | 5 janvier | 3,8 | 4,2 | 4,2 | 4,0 | 4,2 | 3,8 | 4,4 | **4,2** | 5,5 |
