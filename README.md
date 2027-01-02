@@ -2,7 +2,7 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **2 janvier 2027 à 15 h**, heure de Paris (8,1 °C en moyenne dans les 30 stations).
+Dernières mesures : **2 janvier 2027 à 16 h**, heure de Paris (7,5 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
@@ -54,14 +54,14 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|---|---|
-| 2 janvier | 6,3 | 6,2 | 6,4 | 6,3 | 6,1 | 6,2 | 6,4 | **6,3** | 5,5 |
+| 2 janvier | 6,4 | 6,2 | 6,4 | 6,3 | 6,2 | 6,2 | 6,4 | **6,3** | 5,5 |
 | 3 janvier | 3,7 | 3,6 | 4,3 | 3,7 | 3,5 | 3,3 | 4,2 | **3,9** | 5,5 |
-| 4 janvier | 3,0 | 2,8 | 3,4 | 3,0 | 2,9 | 2,6 | 3,6 | **3,2** | 5,5 |
-| 5 janvier | 4,2 | 4,2 | 4,2 | 4,0 | 4,2 | 3,8 | 4,5 | **4,3** | 5,5 |
-| 6 janvier | 8,6 | 8,7 | 7,9 | 8,0 | 8,5 | 7,7 | 8,6 | **8,3** | 5,5 |
-| 7 janvier | 10,7 | 9,9 | 10,7 | 10,5 | 9,9 | 9,8 | 11,7 | **10,5** | 5,5 |
-| 8 janvier | 8,3 | 8,5 | – | 9,0 | 8,4 | 8,5 | 10,8 | **8,9** | 5,5 |
-| 9 janvier | 6,4 | 5,6 | – | 7,3 | 6,4 | 7,0 | – | **6,5** | 5,5 |
+| 4 janvier | 3,0 | 2,8 | 3,4 | 3,0 | 2,9 | 2,6 | 3,5 | **3,2** | 5,5 |
+| 5 janvier | 4,2 | 4,2 | 4,2 | 4,0 | 4,2 | 3,8 | 4,4 | **4,3** | 5,5 |
+| 6 janvier | 8,6 | 8,7 | 7,9 | 8,0 | 8,5 | 7,7 | 8,7 | **8,3** | 5,5 |
+| 7 janvier | 10,7 | 9,9 | 10,7 | 10,5 | 9,9 | 9,8 | 11,2 | **10,5** | 5,5 |
+| 8 janvier | 8,3 | 8,5 | – | 9,0 | 8,4 | 8,5 | 9,8 | **8,8** | 5,5 |
+| 9 janvier | 6,4 | 5,6 | – | 7,3 | 6,4 | 7,0 | 7,8 | **6,8** | 5,5 |
 | 10 janvier | 4,5 | 4,1 | – | 6,0 | 6,0 | 7,1 | – | **5,6** | 5,5 |
 | 11 janvier | 7,8 | 6,3 | – | 6,8 | 6,5 | 8,3 | – | **7,1** | 5,5 |
 | 12 janvier | 10,2 | 8,5 | – | 7,9 | 7,3 | 8,5 | – | **8,5** | 5,5 |
