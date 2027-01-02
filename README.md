@@ -2,12 +2,12 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **2 janvier 2027 à 17 h**, heure de Paris (6,5 °C en moyenne dans les 30 stations).
+Dernières mesures : **2 janvier 2027 à 18 h**, heure de Paris (5,5 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
 | Mois jusqu'au 1er janvier (mesuré) | 7,31 °C | +1,8 °C |
-| Journée du 2 janvier (mesures, puis prévision) | 6,3 °C | +0,8 °C |
+| Journée du 2 janvier (mesures, puis prévision) | 6,3 °C | +0,7 °C |
 | Normale 1991-2020 de janvier | 5,5 °C | |
 
 *La moyenne finale du mois sera projetée à partir du 21 janvier, quand les prévisions à 10 jours couvriront toute la fin du mois.*
@@ -45,7 +45,7 @@ Dernières mesures : **2 janvier 2027 à 17 h**, heure de Paris (6,5 °C en moye
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 3,9 °C | Orléans, −1,1 °C | Marseille, 10,9 °C |
+| Température minimale | 3,6 °C | Orléans, −1,1 °C | Marseille, 9,3 °C |
 | Température maximale | 9,2 °C | Bourg-Saint-Maurice, 0,9 °C | Bastia, 16,7 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
@@ -54,17 +54,17 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|---|---|
-| 2 janvier | 6,3 | 6,2 | 6,4 | 6,3 | 6,2 | 6,2 | 6,4 | **6,3** | 5,5 |
-| 3 janvier | 3,7 | 3,6 | 4,3 | 3,7 | 3,5 | 3,3 | 4,2 | **3,9** | 5,5 |
+| 2 janvier | 6,3 | 6,2 | 6,3 | 6,3 | 6,1 | 6,2 | 6,3 | **6,3** | 5,5 |
+| 3 janvier | 3,8 | 3,6 | 4,3 | 3,7 | 3,5 | 3,3 | 4,2 | **4,0** | 5,5 |
 | 4 janvier | 3,0 | 2,8 | 3,4 | 3,0 | 2,9 | 2,6 | 3,5 | **3,2** | 5,5 |
-| 5 janvier | 4,2 | 4,2 | 4,2 | 4,0 | 4,2 | 3,8 | 4,4 | **4,3** | 5,5 |
-| 6 janvier | 8,6 | 8,7 | 7,9 | 8,0 | 8,5 | 7,7 | 8,7 | **8,3** | 5,5 |
-| 7 janvier | 10,7 | 9,9 | 10,7 | 10,5 | 9,9 | 9,8 | 11,2 | **10,5** | 5,5 |
-| 8 janvier | 8,3 | 8,5 | – | 9,0 | 8,4 | 8,5 | 9,8 | **8,8** | 5,5 |
-| 9 janvier | 6,4 | 5,6 | – | 7,3 | 6,4 | 7,0 | 7,8 | **6,8** | 5,5 |
-| 10 janvier | 4,5 | 4,1 | – | 6,0 | 6,0 | 7,1 | – | **5,6** | 5,5 |
-| 11 janvier | 7,8 | 6,3 | – | 6,8 | 6,5 | 8,3 | – | **7,1** | 5,5 |
-| 12 janvier | 10,2 | 8,5 | – | 7,9 | 7,3 | 8,5 | – | **8,5** | 5,5 |
+| 5 janvier | 3,8 | 4,2 | 4,2 | 4,0 | 4,2 | 3,8 | 4,4 | **4,2** | 5,5 |
+| 6 janvier | 8,4 | 8,7 | 7,9 | 8,0 | 8,5 | 7,7 | 8,7 | **8,3** | 5,5 |
+| 7 janvier | 10,3 | 9,9 | 10,7 | 10,5 | 9,9 | 9,8 | 11,2 | **10,4** | 5,5 |
+| 8 janvier | 8,0 | 8,5 | – | 9,0 | 8,4 | 8,5 | 9,8 | **8,7** | 5,5 |
+| 9 janvier | 5,6 | 5,6 | – | 7,3 | 6,4 | 7,0 | 7,8 | **6,6** | 5,5 |
+| 10 janvier | 7,1 | 4,1 | – | 6,0 | 6,0 | 7,1 | – | **6,1** | 5,5 |
+| 11 janvier | 9,4 | 6,3 | – | 6,8 | 6,5 | 8,3 | – | **7,5** | 5,5 |
+| 12 janvier | 10,1 | 8,5 | – | 7,9 | 7,3 | 8,5 | – | **8,5** | 5,5 |
 
 Valeur retenue : jusqu'à 3 jours, moyenne des modèles AIFS, IFS et ICON Global ; à 4 et 5 jours, WeatherNext 2 s'y ajoute ; à 6 et 7 jours, les ensembles européens aussi ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).
 
