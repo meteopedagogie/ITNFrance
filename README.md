@@ -2,11 +2,12 @@
 
 Température moyenne de la France, d'après 30 stations de Météo-France.
 
-Dernières mesures : **2 janvier 2027 à 5 h**, heure de Paris (5,8 °C en moyenne dans les 30 stations).
+Dernières mesures : **2 janvier 2027 à 6 h**, heure de Paris (5,6 °C en moyenne dans les 30 stations).
 
 | | Température moyenne | Écart à la normale |
 |---|---|---|
-| Journée du 2 janvier (mesures, puis prévision) | 5,9 °C | +0,4 °C |
+| Mois jusqu'au 1er janvier (mesuré) | 7,31 °C | +1,8 °C |
+| Journée du 2 janvier (mesures, puis prévision) | 5,9 °C | +0,3 °C |
 | Normale 1991-2020 de janvier | 5,5 °C | |
 
 *La moyenne finale du mois sera projetée à partir du 21 janvier, quand les prévisions à 10 jours couvriront toute la fin du mois.*
@@ -23,6 +24,11 @@ Dernières mesures : **2 janvier 2027 à 5 h**, heure de Paris (5,8 °C en moyen
 
 ## Année 2027
 
+| | |
+|---|---|
+| Écart à la normale depuis le 1er janvier (au 1er janvier) | **+1,75 °C** |
+| Température moyenne depuis le 1er janvier | 7,31 °C |
+
 ![Année 2027 en France](images/itn_annee_2027.png)
 
 *Mesures seulement. La projection pour l'année entière apparaîtra en décembre, au plus tard le 15.*
@@ -35,7 +41,7 @@ Dernières mesures : **2 janvier 2027 à 5 h**, heure de Paris (5,8 °C en moyen
 
 | | Moyenne des stations | Station la plus basse | Station la plus haute |
 |---|---|---|---|
-| Température minimale | 5,0 °C | Bourg-Saint-Maurice, −0,8 °C | Marseille, 11,3 °C |
+| Température minimale | 4,8 °C | Bourg-Saint-Maurice, −0,8 °C | Marseille, 11,3 °C |
 
 Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la maximale de 6 h à 6 h le lendemain (temps universel).
 
