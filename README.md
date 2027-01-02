@@ -55,16 +55,16 @@ Valeurs provisoires : la minimale est relevée de 18 h la veille à 18 h, la max
 | Jour | Européen IA (AIFS) | Européen classique (IFS) | ICON Global | Ensemble IA (AIFS) | Ensemble classique (IFS) | IA de Google (WeatherNext 2) | IA allemande (AICON) | Retenu | Normale |
 |---|---|---|---|---|---|---|---|---|---|
 | 2 janvier | 5,8 | 5,8 | 6,0 | 5,7 | 5,7 | 5,6 | 5,9 | **5,9** | 5,5 |
-| 3 janvier | 3,6 | 3,6 | 4,3 | 3,7 | 3,5 | 3,3 | 4,2 | **3,9** | 5,5 |
+| 3 janvier | 3,7 | 3,6 | 4,3 | 3,7 | 3,5 | 3,3 | 4,2 | **3,9** | 5,5 |
 | 4 janvier | 3,0 | 2,8 | 3,4 | 3,0 | 2,9 | 2,6 | 3,6 | **3,2** | 5,5 |
-| 5 janvier | 3,9 | 4,2 | 4,2 | 3,8 | 3,9 | 3,8 | 4,5 | **4,2** | 5,5 |
-| 6 janvier | 8,3 | 8,6 | 7,9 | 7,8 | 8,1 | 7,7 | 8,6 | **8,2** | 5,5 |
-| 7 janvier | 10,8 | 10,8 | 10,7 | 10,4 | 10,3 | 9,8 | 11,7 | **10,7** | 5,5 |
-| 8 janvier | 8,7 | 8,6 | – | 9,3 | 8,5 | 8,5 | 10,8 | **9,1** | 5,5 |
-| 9 janvier | 6,6 | 5,6 | – | 7,4 | 6,4 | 7,0 | – | **6,6** | 5,5 |
-| 10 janvier | 4,2 | 4,1 | – | 6,6 | 6,0 | 7,1 | – | **5,6** | 5,5 |
-| 11 janvier | 6,9 | 6,3 | – | 7,0 | 6,5 | 8,3 | – | **7,0** | 5,5 |
-| 12 janvier | 8,1 | 8,5 | – | 7,8 | 7,3 | 8,5 | – | **8,1** | 5,5 |
+| 5 janvier | 4,2 | 4,2 | 4,2 | 3,8 | 3,9 | 3,8 | 4,5 | **4,3** | 5,5 |
+| 6 janvier | 8,6 | 8,6 | 7,9 | 7,8 | 8,1 | 7,7 | 8,6 | **8,3** | 5,5 |
+| 7 janvier | 10,7 | 10,8 | 10,7 | 10,4 | 10,3 | 9,8 | 11,7 | **10,7** | 5,5 |
+| 8 janvier | 8,3 | 8,6 | – | 9,3 | 8,5 | 8,5 | 10,8 | **9,0** | 5,5 |
+| 9 janvier | 6,4 | 5,6 | – | 7,4 | 6,4 | 7,0 | – | **6,6** | 5,5 |
+| 10 janvier | 4,5 | 4,1 | – | 6,6 | 6,0 | 7,1 | – | **5,7** | 5,5 |
+| 11 janvier | 7,8 | 6,3 | – | 7,0 | 6,5 | 8,3 | – | **7,2** | 5,5 |
+| 12 janvier | 10,2 | 8,5 | – | 7,8 | 7,3 | 8,5 | – | **8,5** | 5,5 |
 
 Valeur retenue : jusqu'à 3 jours, moyenne des modèles AIFS, IFS et ICON Global ; à 4 et 5 jours, WeatherNext 2 s'y ajoute ; à 6 et 7 jours, les ensembles européens aussi ; de 8 à 10 jours, la même moyenne sans ICON Global. L'IA allemande AICON, à l'essai, s'ajoute aux échéances où elle est utile (voir plus bas).
 
